@@ -1,4 +1,4 @@
-sname: Upgrade CLI tests
+name: Upgrade CLI tests
 on:
   ## Check each PR
   push:
