@@ -153,7 +153,7 @@ class FilesystemAdapter
             // WHY: only an empty directory is removed, so a file the restore keeps (skipped by the backup,
             // or too big to be archived) keeps its folder.
             if (is_dir($path) && !is_link($path) && count(scandir($path)) === 2) {
-                rmdir($path);
+                $this->filesystem->remove($path);
             }
         }
     }
