@@ -132,8 +132,10 @@ ALTER TABLE `PREFIX_product_shop` MODIFY COLUMN `redirect_type` ENUM(
 /* https://github.com/PrestaShop/PrestaShop/pull/34530 */
 /* PHP:ps_900_remove_duplicate_accessories(); */;
 
-/* Enforce uniqueness of accessory pairs */
-ALTER TABLE `PREFIX_accessory` ADD CONSTRAINT accessory_product PRIMARY KEY (`id_product_1`, `id_product_2`);
+/* Replace the accessory pair index with a primary key to enforce uniqueness */
+ALTER TABLE `PREFIX_accessory`
+    DROP INDEX `accessory_product`,
+    ADD PRIMARY KEY (`id_product_1`, `id_product_2`);
 
 ALTER TABLE `PREFIX_stock_mvt` MODIFY `id_supply_order` INT(11) DEFAULT '0';
 
