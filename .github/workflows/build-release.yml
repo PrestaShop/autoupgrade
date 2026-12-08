@@ -43,7 +43,7 @@ jobs:
       - name: Clean-up project
         uses: PrestaShopCorp/github-action-clean-before-deploy@v2.0
         with:
-          paths: storybook _dev
+          paths: storybook _dev AGENTS.md CLAUDE.md PRODUCT.md
 
       - name: Create & upload artifact
         uses: actions/upload-artifact@v7
