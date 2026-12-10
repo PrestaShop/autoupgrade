@@ -28,6 +28,7 @@ use PrestaShop\Module\AutoUpgrade\Task\ExitCode;
 use PrestaShop\Module\AutoUpgrade\Task\TaskName;
 use PrestaShop\Module\AutoUpgrade\Task\TaskType;
 use PrestaShop\Module\AutoUpgrade\UpgradeContainer;
+use Symfony\Component\Filesystem\Exception\IOException;
 
 /**
  * ajaxProcessRestoreFiles restore the previously saved files,
@@ -99,6 +100,12 @@ class RestoreFiles extends AbstractTask
             if (!empty($toRemoveOnly)) {
                 foreach ($toRemoveOnly as $fileToRemove) {
                     $this->container->getFileSystem()->remove($this->container->getProperty(UpgradeContainer::PS_ROOT_PATH) . $fileToRemove);
+                }
+                try {
+                    $this->container->getFilesystemAdapter()->removeEmptiedDirectories($toRemoveOnly, $fromArchive);
+                } catch (IOException $e) {
+                    // An empty folder left behind must not stop the restore: the files are already removed
+                    $this->logger->warning($e->getMessage());
                 }
             }
 
