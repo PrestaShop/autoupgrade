@@ -125,8 +125,8 @@ export default defineConfig({
     viteStaticCopy({
       targets: [
         {
-          src: './img/*',
-          dest: resolve(__dirname, '../views/img/')
+          src: './img',
+          dest: resolve(__dirname, '../views/')
         }
       ]
     })
