@@ -9,6 +9,8 @@ $config
     ->exclude('vendor')
     ->exclude('node_modules')
     ->exclude('storybook/var/cache')
-    ->exclude('tests/fixtures/checksum-compare');
+    ->exclude('tests/fixtures/checksum-compare')
+    // The mock must match the legacy ConfigurationTest method names.
+    ->notPath('tests/fixtures/upgrade-self-check/image-directory-checks.php');
 
 return $config;

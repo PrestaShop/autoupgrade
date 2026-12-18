@@ -757,12 +757,51 @@ class UpgradeSelfCheck
                      'translations_dir', 'customizable_products_dir', 'virtual_products_dir', 'config_sf2_dir', 'config_dir',
                      'mails_dir', 'translations_sf2',
                  ] as $testKey) {
-            if (isset($tests[$testKey]) && method_exists(ConfigurationTest::class, 'test_' . $testKey) && !ConfigurationTest::{'test_' . $testKey}($tests[$testKey])) {
+            if (isset($tests[$testKey]) && method_exists(ConfigurationTest::class, 'test_' . $testKey) && !$this->isDirectoryWritable($testKey, $tests[$testKey])) {
                 $directories[] = $tests[$testKey];
             }
         }
 
         return $directories;
+    }
+
+    private function isDirectoryWritable(string $testKey, string $directory): bool
+    {
+        if ($testKey === 'img_dir') {
+            return $this->checkImageDirectoryWritable($directory);
+        }
+
+        return ConfigurationTest::{'test_' . $testKey}($directory);
+    }
+
+    private function checkImageDirectoryWritable(string $directory): bool
+    {
+        if (!ConfigurationTest::test_dir($directory, false)) {
+            return false;
+        }
+
+        $relativeDirectory = trim($directory, '/\\');
+        $absoluteDirectory = $this->prodRootPath . DIRECTORY_SEPARATOR . $relativeDirectory;
+
+        $children = @scandir($absoluteDirectory, SCANDIR_SORT_NONE);
+        if ($children === false) {
+            return false;
+        }
+
+        $writable = true;
+        foreach ($children as $child) {
+            if ($child[0] === '.' || !is_dir($absoluteDirectory . DIRECTORY_SEPARATOR . $child)) {
+                continue;
+            }
+
+            // Check img/p itself, but avoid a write probe in every product image subdirectory.
+            if (!ConfigurationTest::test_dir($relativeDirectory . DIRECTORY_SEPARATOR . $child, $child !== 'p')) {
+                $writable = false;
+                break;
+            }
+        }
+
+        return $writable;
     }
 
     /**
