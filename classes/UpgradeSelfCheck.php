@@ -788,6 +788,7 @@ class UpgradeSelfCheck
             return false;
         }
 
+        $writable = true;
         foreach ($children as $child) {
             if ($child[0] === '.' || !is_dir($absoluteDirectory . DIRECTORY_SEPARATOR . $child)) {
                 continue;
@@ -795,11 +796,12 @@ class UpgradeSelfCheck
 
             // Check img/p itself, but avoid a write probe in every product image subdirectory.
             if (!ConfigurationTest::test_dir($relativeDirectory . DIRECTORY_SEPARATOR . $child, $child !== 'p')) {
-                return false;
+                $writable = false;
+                break;
             }
         }
 
-        return true;
+        return $writable;
     }
 
     /**
