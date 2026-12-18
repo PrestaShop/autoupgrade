@@ -781,10 +781,18 @@ class UpgradeSelfCheck
             return false;
         }
 
-        $directory = trim($directory, '/\\');
-        foreach (Tools::getDirectories($this->prodRootPath . DIRECTORY_SEPARATOR . $directory) as $child) {
+        $relativeDirectory = trim($directory, '/\\');
+        $absoluteDirectory = $this->prodRootPath . DIRECTORY_SEPARATOR . $relativeDirectory;
+
+        if (method_exists(Tools::class, 'getDirectories')) {
+            $children = Tools::getDirectories($absoluteDirectory);
+        } else {
+            $children = array_map('basename', glob($absoluteDirectory . '/*', GLOB_ONLYDIR | GLOB_NOSORT) ?: []);
+        }
+
+        foreach ($children as $child) {
             // Check img/p itself, but avoid a write probe in every product image subdirectory.
-            if (!ConfigurationTest::test_dir($directory . DIRECTORY_SEPARATOR . $child, $child !== 'p')) {
+            if (!ConfigurationTest::test_dir($relativeDirectory . DIRECTORY_SEPARATOR . $child, $child !== 'p')) {
                 return false;
             }
         }
