@@ -19,6 +19,48 @@ use PrestaShop\Module\AutoUpgrade\Xml\ChecksumCompare;
 class UpgradeSelfCheckTest extends TestCase
 {
     /**
+     * @dataProvider provideProductImageDirectoryPermissions
+     * @runInSeparateProcess
+     * @preserveGlobalState disabled
+     */
+    public function testGetNotWritingDirectoriesDoesNotRecurseIntoProductImages(bool $productImageDirectoryWritable, array $expectedDirectories): void
+    {
+        require __DIR__ . '/../fixtures/upgrade-self-check/image-directory-checks.php';
+
+        $shopRoot = sys_get_temp_dir();
+        $productImageDirectory = 'img' . DIRECTORY_SEPARATOR . 'p';
+        ConfigurationTest::$unwritableDirectory = $productImageDirectoryWritable ? null : $productImageDirectory;
+        Tools::$directories = [$shopRoot . DIRECTORY_SEPARATOR . 'img' => ['c', 'p']];
+
+        // This check only needs the shop root, not the update dependencies.
+        $selfCheckClass = new ReflectionClass(UpgradeSelfCheck::class);
+        $selfCheck = $selfCheckClass->newInstanceWithoutConstructor();
+        $prodRootPath = $selfCheckClass->getProperty('prodRootPath');
+        if (PHP_VERSION_ID < 80100) {
+            $prodRootPath->setAccessible(true);
+        }
+        $prodRootPath->setValue($selfCheck, $shopRoot);
+
+        $this->assertSame($expectedDirectories, $selfCheck->getNotWritingDirectories());
+        $this->assertSame([
+            ['img', false],
+            ['img' . DIRECTORY_SEPARATOR . 'c', true],
+            [$productImageDirectory, false],
+        ], ConfigurationTest::$directoryChecks);
+    }
+
+    /**
+     * @return array<string, array{bool, string[]}>
+     */
+    public function provideProductImageDirectoryPermissions(): array
+    {
+        return [
+            'writable product image directory' => [true, []],
+            'unwritable product image directory' => [false, ['img']],
+        ];
+    }
+
+    /**
      * When the shop is already up-to-date, getDestinationVersion() returns null.
      * getWarnings() must not throw a TypeError by passing null to ModuleCompatibilityChecker.
      */
