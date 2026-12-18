@@ -15,6 +15,7 @@ use PrestaShop\Module\AutoUpgrade\UpgradeTools\Module\ModuleAdapter;
 use PrestaShop\Module\AutoUpgrade\UpgradeTools\Module\ModuleCompatibilityChecker;
 use PrestaShop\Module\AutoUpgrade\UpgradeTools\Translator;
 use PrestaShop\Module\AutoUpgrade\Xml\ChecksumCompare;
+use Symfony\Component\Filesystem\Filesystem;
 
 class UpgradeSelfCheckTest extends TestCase
 {
@@ -27,10 +28,9 @@ class UpgradeSelfCheckTest extends TestCase
     {
         require __DIR__ . '/../fixtures/upgrade-self-check/image-directory-checks.php';
 
-        $shopRoot = sys_get_temp_dir();
+        $shopRoot = sys_get_temp_dir() . DIRECTORY_SEPARATOR . uniqid('autoupgrade-');
         $productImageDirectory = 'img' . DIRECTORY_SEPARATOR . 'p';
         ConfigurationTest::$unwritableDirectory = $productImageDirectoryWritable ? null : $productImageDirectory;
-        Tools::$directories = [$shopRoot . DIRECTORY_SEPARATOR . 'img' => ['c', 'p']];
 
         // This check only needs the shop root, not the update dependencies.
         $selfCheckClass = new ReflectionClass(UpgradeSelfCheck::class);
@@ -41,12 +41,24 @@ class UpgradeSelfCheckTest extends TestCase
         }
         $prodRootPath->setValue($selfCheck, $shopRoot);
 
-        $this->assertSame($expectedDirectories, $selfCheck->getNotWritingDirectories());
-        $this->assertSame([
-            ['img', false],
-            ['img' . DIRECTORY_SEPARATOR . 'c', true],
-            [$productImageDirectory, false],
-        ], ConfigurationTest::$directoryChecks);
+        $filesystem = new Filesystem();
+        $expectedChecks = [['img', false], [$productImageDirectory, false]];
+        try {
+            $filesystem->mkdir($shopRoot . '/img/p/1/2');
+            $filesystem->touch($shopRoot . '/img/index.php');
+            if ($productImageDirectoryWritable) {
+                $filesystem->mkdir($shopRoot . '/img/c');
+                $expectedChecks[] = ['img' . DIRECTORY_SEPARATOR . 'c', true];
+            }
+
+            $this->assertSame($expectedDirectories, $selfCheck->getNotWritingDirectories());
+            $checks = ConfigurationTest::$directoryChecks;
+            sort($expectedChecks);
+            sort($checks);
+            $this->assertSame($expectedChecks, $checks);
+        } finally {
+            $filesystem->remove($shopRoot);
+        }
     }
 
     /**

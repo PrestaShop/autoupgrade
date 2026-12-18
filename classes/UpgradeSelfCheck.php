@@ -23,7 +23,6 @@ use PrestaShop\Module\AutoUpgrade\UpgradeTools\Module\ModuleCompatibilityChecker
 use PrestaShop\Module\AutoUpgrade\UpgradeTools\Translator;
 use PrestaShop\Module\AutoUpgrade\Xml\ChecksumCompare;
 use Shop;
-use Tools;
 
 class UpgradeSelfCheck
 {
@@ -784,13 +783,16 @@ class UpgradeSelfCheck
         $relativeDirectory = trim($directory, '/\\');
         $absoluteDirectory = $this->prodRootPath . DIRECTORY_SEPARATOR . $relativeDirectory;
 
-        if (method_exists(Tools::class, 'getDirectories')) {
-            $children = Tools::getDirectories($absoluteDirectory);
-        } else {
-            $children = array_map('basename', glob($absoluteDirectory . '/*', GLOB_ONLYDIR | GLOB_NOSORT) ?: []);
+        $children = @scandir($absoluteDirectory, SCANDIR_SORT_NONE);
+        if ($children === false) {
+            return false;
         }
 
         foreach ($children as $child) {
+            if ($child[0] === '.' || !is_dir($absoluteDirectory . DIRECTORY_SEPARATOR . $child)) {
+                continue;
+            }
+
             // Check img/p itself, but avoid a write probe in every product image subdirectory.
             if (!ConfigurationTest::test_dir($relativeDirectory . DIRECTORY_SEPARATOR . $child, $child !== 'p')) {
                 return false;

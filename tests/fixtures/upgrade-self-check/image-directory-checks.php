@@ -5,7 +5,7 @@
  * LICENSE.md file that was distributed with this source code.
  */
 
-// Legacy core doubles loaded only in the isolated prerequisites test.
+// Legacy core double loaded only in the isolated prerequisites test.
 class ConfigurationTest
 {
     public static $unwritableDirectory;
@@ -26,15 +26,5 @@ class ConfigurationTest
         self::$directoryChecks[] = [$directory, $recursive];
 
         return $directory !== self::$unwritableDirectory;
-    }
-}
-
-class Tools
-{
-    public static $directories = [];
-
-    public static function getDirectories(string $directory): array
-    {
-        return self::$directories[$directory] ?? [];
     }
 }
