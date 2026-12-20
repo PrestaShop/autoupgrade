@@ -1085,7 +1085,13 @@ class UpgradeContainer
     public function getLocalVersionFilesService(): LocalVersionFilesService
     {
         if (null === $this->localVersionFilesService) {
-            $this->localVersionFilesService = new LocalVersionFilesService($this->getPrestashopVersionService(), $this->getProperty(UpgradeContainer::DOWNLOAD_PATH), $this->getProperty(UpgradeContainer::PS_VERSION));
+            $this->localVersionFilesService = new LocalVersionFilesService(
+                $this->getPrestashopVersionService(),
+                $this->getProperty(UpgradeContainer::DOWNLOAD_PATH),
+                $this->getProperty(UpgradeContainer::PS_VERSION),
+                $this->getTranslator(),
+                $this->getLogger()
+            );
         }
 
         return $this->localVersionFilesService;

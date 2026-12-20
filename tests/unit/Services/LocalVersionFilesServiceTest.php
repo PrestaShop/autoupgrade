@@ -22,13 +22,22 @@ namespace Services;
 
 use PHPUnit\Framework\TestCase;
 use PrestaShop\Module\AutoUpgrade\Exceptions\ZipActionException;
+use PrestaShop\Module\AutoUpgrade\Log\Logger;
 use PrestaShop\Module\AutoUpgrade\Services\LocalVersionFilesService;
 use PrestaShop\Module\AutoUpgrade\Services\PrestashopVersionService;
+use PrestaShop\Module\AutoUpgrade\UpgradeTools\Translator;
+use RuntimeException;
 
 class LocalVersionFilesServiceTest extends TestCase
 {
     /** @var PrestashopVersionService */
     private $prestashopVersionService;
+
+    /** @var Translator */
+    private $translator;
+
+    /** @var Logger */
+    private $logger;
 
     public function setUp()
     {
@@ -40,6 +49,11 @@ class LocalVersionFilesServiceTest extends TestCase
             ->disableOriginalConstructor()
             ->setMethods(['extractPrestashopVersionFromZip', 'extractPrestashopVersionFromXml'])
             ->getMock();
+
+        $this->translator = $this->createMock(Translator::class);
+        $this->translator->method('trans')->willReturnArgument(0);
+
+        $this->logger = $this->createMock(Logger::class);
     }
 
     /**
@@ -67,7 +81,7 @@ class LocalVersionFilesServiceTest extends TestCase
             );
 
         $localVersionFilesService = $this->getMockBuilder(LocalVersionFilesService::class)
-            ->setConstructorArgs([$this->prestashopVersionService, 'fakeDownloadPath', '1.7.8.11'])
+            ->setConstructorArgs([$this->prestashopVersionService, 'fakeDownloadPath', '1.7.8.11', $this->translator, $this->logger])
             ->setMethods(['getAllFilesFromFolder'])
             ->getMock();
 
@@ -114,7 +128,7 @@ class LocalVersionFilesServiceTest extends TestCase
             );
 
         $localVersionFilesService = $this->getMockBuilder(LocalVersionFilesService::class)
-            ->setConstructorArgs([$this->prestashopVersionService, 'fakeDownloadPath', '1.7.8.11'])
+            ->setConstructorArgs([$this->prestashopVersionService, 'fakeDownloadPath', '1.7.8.11', $this->translator, $this->logger])
             ->setMethods(['getAllFilesFromFolder'])
             ->getMock();
 
@@ -126,6 +140,59 @@ class LocalVersionFilesServiceTest extends TestCase
             ->willReturnOnConsecutiveCalls(
                 ['8.1.7.zip', '9.0.0.zip'],
                 ['8.1.7.xml']
+            );
+
+        $expected = [
+            '8.1.7' => [
+                'xml' => ['8.1.7.xml'],
+                'zip' => ['8.1.7.zip'],
+            ],
+        ];
+
+        $this->assertEquals($expected, $localVersionFilesService->getLocalVersionsFiles());
+    }
+
+    /**
+     * A file in the download folder that is not a PrestaShop release (no inner prestashop.zip, version
+     * that cannot be read...) must be ignored instead of preventing the other archives from being listed.
+     *
+     * @throws ZipActionException
+     */
+    public function testGetLocalVersionsFilesIgnoresFilesWithUnreadableVersion()
+    {
+        $this->prestashopVersionService->method('extractPrestashopVersionFromZip')
+            ->willReturnCallback(function (string $zip) {
+                if ($zip === '8.1.7.zip') {
+                    return '8.1.7';
+                }
+                if ($zip === 'not-a-release.zip') {
+                    throw new ZipActionException('Unable to find prestashop.zip file');
+                }
+                throw new RuntimeException('Unable to extract version from content');
+            });
+        $this->prestashopVersionService->method('extractPrestashopVersionFromXml')
+            ->willReturnCallback(function (string $xml) {
+                if ($xml === '8.1.7.xml') {
+                    return '8.1.7';
+                }
+                throw new RuntimeException('Prestashop version not found in file ' . $xml);
+            });
+
+        $this->logger->expects($this->exactly(3))->method('warning');
+
+        $localVersionFilesService = $this->getMockBuilder(LocalVersionFilesService::class)
+            ->setConstructorArgs([$this->prestashopVersionService, 'fakeDownloadPath', '1.7.8.11', $this->translator, $this->logger])
+            ->setMethods(['getAllFilesFromFolder'])
+            ->getMock();
+
+        $localVersionFilesService->method('getAllFilesFromFolder')
+            ->withConsecutive(
+                ['fakeDownloadPath', LocalVersionFilesService::TYPE_ZIP],
+                ['fakeDownloadPath', LocalVersionFilesService::TYPE_XML]
+            )
+            ->willReturnOnConsecutiveCalls(
+                ['not-a-release.zip', '8.1.7.zip', '9.3.0-beta.1.zip'],
+                ['8.1.7.xml', 'not-a-release.xml']
             );
 
         $expected = [
@@ -169,7 +236,7 @@ class LocalVersionFilesServiceTest extends TestCase
             );
 
         $localVersionFilesService = $this->getMockBuilder(LocalVersionFilesService::class)
-            ->setConstructorArgs([$this->prestashopVersionService, 'fakeDownloadPath', '1.7.8.11'])
+            ->setConstructorArgs([$this->prestashopVersionService, 'fakeDownloadPath', '1.7.8.11', $this->translator, $this->logger])
             ->setMethods(['getAllFilesFromFolder'])
             ->getMock();
 
