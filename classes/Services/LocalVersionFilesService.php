@@ -21,6 +21,8 @@
 namespace PrestaShop\Module\AutoUpgrade\Services;
 
 use Exception;
+use PrestaShop\Module\AutoUpgrade\Log\LoggerInterface;
+use PrestaShop\Module\AutoUpgrade\UpgradeTools\Translator;
 
 class LocalVersionFilesService
 {
@@ -33,15 +35,23 @@ class LocalVersionFilesService
     private $downloadPath;
     /** @var string */
     private $currentVersion;
+    /** @var Translator */
+    private $translator;
+    /** @var LoggerInterface */
+    private $logger;
 
     public function __construct(
         PrestashopVersionService $prestashopVersionService,
         string $downloadPath,
-        string $currentVersion
+        string $currentVersion,
+        Translator $translator,
+        LoggerInterface $logger
     ) {
         $this->prestashopVersionService = $prestashopVersionService;
         $this->downloadPath = $downloadPath;
         $this->currentVersion = $currentVersion;
+        $this->translator = $translator;
+        $this->logger = $logger;
     }
 
     /**
@@ -66,21 +76,19 @@ class LocalVersionFilesService
      */
     public function getLocalVersionsFiles(): array
     {
-        $zipFiles = $this->getAllFilesFromFolder($this->downloadPath, self::TYPE_ZIP);
+        $zipFiles = $this->getVersionOfFiles(
+            $this->getAllFilesFromFolder($this->downloadPath, self::TYPE_ZIP),
+            function (string $zip): string {
+                return $this->prestashopVersionService->extractPrestashopVersionFromZip($zip);
+            }
+        );
 
-        $zipFiles = array_map(function ($zip) {
-            $version = $this->prestashopVersionService->extractPrestashopVersionFromZip($zip);
-
-            return ['filename' => basename($zip), 'version' => $version];
-        }, $zipFiles);
-
-        $xmlFiles = $this->getAllFilesFromFolder($this->downloadPath, self::TYPE_XML);
-
-        $xmlFiles = array_map(function ($xml) {
-            $version = $this->prestashopVersionService->extractPrestashopVersionFromXml($xml);
-
-            return ['filename' => basename($xml), 'version' => $version];
-        }, $xmlFiles);
+        $xmlFiles = $this->getVersionOfFiles(
+            $this->getAllFilesFromFolder($this->downloadPath, self::TYPE_XML),
+            function (string $xml): string {
+                return $this->prestashopVersionService->extractPrestashopVersionFromXml($xml);
+            }
+        );
 
         $groupedByVersion = [];
 
@@ -93,6 +101,37 @@ class LocalVersionFilesService
 
             return $isRequiredFilesNotPresent && $isInferiorVersion;
         }, ARRAY_FILTER_USE_BOTH);
+    }
+
+    /**
+     * Reads the version of each file. A file the version cannot be read from (not a PrestaShop release,
+     * corrupted archive, unsupported version format...) is skipped with a warning, so that it does not
+     * prevent the other local archives from being listed.
+     *
+     * @param string[] $files
+     * @param callable(string): string $versionExtractor
+     *
+     * @return array<int, array{'version': string, 'filename': string}>
+     */
+    private function getVersionOfFiles(array $files, callable $versionExtractor): array
+    {
+        $filesWithVersion = [];
+
+        foreach ($files as $file) {
+            try {
+                $filesWithVersion[] = ['filename' => basename($file), 'version' => $versionExtractor($file)];
+            } catch (Exception $e) {
+                $this->logger->warning($this->translator->trans(
+                    'File %file% has been ignored, as its PrestaShop version could not be read: %error%',
+                    [
+                        '%file%' => basename($file),
+                        '%error%' => $e->getMessage(),
+                    ]
+                ));
+            }
+        }
+
+        return $filesWithVersion;
     }
 
     /**
