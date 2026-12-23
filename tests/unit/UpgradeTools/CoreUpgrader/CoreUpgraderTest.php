@@ -22,7 +22,10 @@ namespace unit\UpgradeTools\CoreUpgrader;
 
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
+use PrestaShop\Module\AutoUpgrade\Log\Logger;
+use PrestaShop\Module\AutoUpgrade\UpgradeContainer;
 use PrestaShop\Module\AutoUpgrade\UpgradeTools\CoreUpgrader\CoreUpgrader17;
+use PrestaShop\Module\AutoUpgrade\UpgradeTools\Translator;
 use ReflectionClass;
 use ReflectionException;
 use ReflectionMethod;
@@ -142,5 +145,60 @@ class CoreUpgraderTest extends TestCase
         $this->expectExceptionMessage('Error while parsing the parameter string.');
 
         $method->invokeArgs($this->coreUpgrader, [$phpString]);
+    }
+
+    /**
+     * @dataProvider provideCreateTableQueries
+     *
+     * @runInSeparateProcess
+     * @preserveGlobalState disabled
+     *
+     * @throws ReflectionException
+     */
+    public function testRunSqlQueryDropsOnlyTheCreatedTable(string $query, string $expectedTable)
+    {
+        if (PHP_VERSION_ID >= 80000) {
+            $this->markTestSkipped('An issue with this version of PHPUnit and PHP 8+ prevents this test to run.');
+        }
+
+        define('_DB_PREFIX_', 'pe_');
+
+        $executedQueries = [];
+        $db = $this->getMockBuilder('Db')
+            ->setMethods(['execute'])
+            ->getMock();
+        $db->method('execute')->willReturnCallback(function ($sql) use (&$executedQueries) {
+            $executedQueries[] = $sql;
+
+            return true;
+        });
+
+        $translator = $this->createMock(Translator::class);
+        $translator->method('trans')->willReturn('');
+        $container = $this->createMock(UpgradeContainer::class);
+        $container->method('getTranslator')->willReturn($translator);
+
+        $class = new ReflectionClass(CoreUpgrader17::class);
+        foreach (['db' => $db, 'logger' => $this->createMock(Logger::class), 'container' => $container] as $name => $value) {
+            $property = $class->getProperty($name);
+            $property->setAccessible(true);
+            $property->setValue($this->coreUpgrader, $value);
+        }
+
+        self::getMethod('runSqlQuery')->invokeArgs($this->coreUpgrader, ['9.1.0', $query]);
+
+        $this->assertSame(['DROP TABLE IF EXISTS `' . $expectedTable . '`;', $query], $executedQueries);
+    }
+
+    public function provideCreateTableQueries(): array
+    {
+        return [
+            'simple' => ["CREATE TABLE `pe_mutation` (\n  `id_mutation` INT\n)", 'pe_mutation'],
+            'if not exists' => ["CREATE TABLE IF NOT EXISTS `pe_mutation` (\n  `id_mutation` INT\n)", 'pe_mutation'],
+            'parenthesis on the next line' => ["CREATE TABLE IF NOT EXISTS `pe_api_client`\n(\n  `id_api_client` INT\n)", 'pe_api_client'],
+            'without backticks' => ["CREATE TABLE IF NOT EXISTS pe_mutation (\n  id_mutation INT\n)", 'pe_mutation'],
+            'prefix found again in the table name' => ["CREATE TABLE IF NOT EXISTS `pe_cart_rule_type_lang` (\n  `id_lang` INT\n)", 'pe_cart_rule_type_lang'],
+            'prefix found again in the table name, without backticks' => ["CREATE TABLE IF NOT EXISTS pe_cart_rule_type_lang (\n  id_lang INT\n)", 'pe_cart_rule_type_lang'],
+        ];
     }
 }

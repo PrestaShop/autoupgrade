@@ -476,7 +476,7 @@ abstract class CoreUpgrader
     protected function runSqlQuery(string $upgrade_file, string $query): void
     {
         if (strstr($query, 'CREATE TABLE') !== false) {
-            $pattern = '/CREATE TABLE.*[`]*' . _DB_PREFIX_ . '([^`]*)[`]*\s\(/';
+            $pattern = '/CREATE TABLE\s+(?:IF NOT EXISTS\s+)?`?' . preg_quote(_DB_PREFIX_, '/') . '([^`\s(]+)`?\s\(/';
             preg_match($pattern, $query, $matches);
             if (!empty($matches[1])) {
                 $drop = 'DROP TABLE IF EXISTS `' . _DB_PREFIX_ . $matches[1] . '`;';
