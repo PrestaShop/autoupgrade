@@ -65,7 +65,11 @@ class UpdateConfig extends AbstractTask
             }
             // The PS_DISABLE_OVERRIDES variable must only be updated on the database side
             if ($key === UpgradeConfiguration::PS_DISABLE_OVERRIDES) {
-                UpgradeConfiguration::updatePSDisableOverrides((bool) $configurationData[$key]);
+                $validatedBool = filter_var($configurationData[$key], FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
+
+                if ($validatedBool !== null) {
+                    UpgradeConfiguration::updatePSDisableOverrides($validatedBool);
+                }
             } else {
                 $config[$key] = $configurationData[$key];
             }
