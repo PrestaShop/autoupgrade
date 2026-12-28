@@ -37,9 +37,9 @@
         <target state="final">Některé soubory jádra byly změněny, úpravy provedené v těchto souborech budou během aktualizace ztraceny.</target>
         <note>controllers/admin/self-managed/UpdatePageVersionChoiceController.php:308</note>
       </trans-unit>
-      <trans-unit id="cc62d51d5284a54eea4e1c558c54d164">
+      <trans-unit id="cc62d51d5284a54eea4e1c558c54d164" approved="yes">
         <source>Some modules require your attention</source>
-        <target state="needs-translation">Some modules require your attention</target>
+        <target state="final">Některé moduly vyžadují vaši pozornost</target>
         <note>controllers/admin/self-managed/UpdatePageVersionChoiceController.php:334</note>
       </trans-unit>
       <trans-unit id="3e520d769e66a4dcdf43029803ab4e8e" approved="yes">
@@ -526,14 +526,14 @@
         <target state="final">Nebyli jsme schopni načíst chybějící nebo změněné soubory. Za těchto podmínek nelze váš obchod aktualizovat, protože by to mohlo způsobit komplikace.</target>
         <note>classes/UpgradeSelfCheck.php:442</note>
       </trans-unit>
-      <trans-unit id="87458a22657103c3a4bc4ef1d43ff56d">
+      <trans-unit id="87458a22657103c3a4bc4ef1d43ff56d" approved="yes">
         <source>Some modules require your attention. [1]See the details[/1].</source>
-        <target state="needs-translation">Some modules require your attention. [1]See the details[/1].</target>
+        <target state="final">Některé moduly vyžadují vaši pozornost. [1]Zobrazit podrobnosti[/1].</target>
         <note>classes/UpgradeSelfCheck.php:451</note>
       </trans-unit>
-      <trans-unit id="c4ec447315a0190bbf7f883f57e407c5">
+      <trans-unit id="c4ec447315a0190bbf7f883f57e407c5" approved="yes">
         <source>Some modules require your attention. Run bin/console %command%</source>
-        <target state="needs-translation">Some modules require your attention. Run bin/console %command%</target>
+        <target state="final">Některé moduly vyžadují vaši pozornost. Spusťte příkaz bin/console %command%</target>
         <note>classes/UpgradeSelfCheck.php:453</note>
       </trans-unit>
       <trans-unit id="5ae505096414401ddbb2affa6620a869" approved="yes">
@@ -921,9 +921,9 @@
         <target state="final">Všechny moduly byly odinstalovány.</target>
         <note>classes/Task/Update/UninstallModules.php:90</note>
       </trans-unit>
-      <trans-unit id="057237f5489b5c68ba83093439cc5587">
+      <trans-unit id="057237f5489b5c68ba83093439cc5587" approved="yes">
         <source>Since this version of PrestaShop is not released to the public, the module compatibility check for uninstallation cannot be performed. Skipping to the next step.</source>
-        <target state="needs-translation">Since this version of PrestaShop is not released to the public, the module compatibility check for uninstallation cannot be performed. Skipping to the next step.</target>
+        <target state="final">Jelikož tato verze PrestaShopu nebyla veřejně vydána, nelze provést kontrolu kompatibility modulů pro účely odinstalace. Přechází se k dalšímu kroku.</target>
         <note>classes/Task/Update/UninstallModules.php:115</note>
       </trans-unit>
       <trans-unit id="a69ed524ced858a2d790fdaccb139cb0" approved="yes">
@@ -1256,9 +1256,9 @@
         <target state="final">Hodnota %s musí být boolean</target>
         <note>classes/Parameters/ConfigurationValidator.php:118</note>
       </trans-unit>
-      <trans-unit id="e1f14f4d3c6982641c551777d9100d93">
+      <trans-unit id="e1f14f4d3c6982641c551777d9100d93" approved="yes">
         <source>Zip or XML archives are only allowed with the local channel</source>
-        <target state="needs-translation">Zip or XML archives are only allowed with the local channel</target>
+        <target state="final">Soubory ZIP nebo XML lze použít pouze při lokální aktualizaci</target>
         <note>classes/Parameters/ConfigurationValidator.php:138</note>
       </trans-unit>
       <trans-unit id="80c25611ea9134bac1da1d91eb03544a" approved="yes">
@@ -1336,9 +1336,9 @@
         <target state="final">Stáhnout protokoly aktualizace</target>
         <note>classes/Services/LogsService.php:117</note>
       </trans-unit>
-      <trans-unit id="3a0cb36199a59d91de6c734a4863a03e">
+      <trans-unit id="3a0cb36199a59d91de6c734a4863a03e" approved="yes">
         <source>Error when retrieving data from Marketplace API</source>
-        <target state="needs-translation">Error when retrieving data from Marketplace API</target>
+        <target state="final">Při načítání dat z API PrestaShop Marketplace došlo k chybě</target>
         <note>classes/Services/MarketplaceService.php:52</note>
       </trans-unit>
       <trans-unit id="4e10cc2dd0db877fa0499eda7148974f" approved="yes">
@@ -2046,24 +2046,24 @@
         <target state="final">Chystáte se obnovit %backup_version% pomocí zálohy z %backup_date%.</target>
         <note>views/templates/dialogs/dialog-restore-from-backup.html.twig:23</note>
       </trans-unit>
-      <trans-unit id="a57726370345e188c87f6bb493cf3e77">
+      <trans-unit id="a57726370345e188c87f6bb493cf3e77" approved="yes">
         <source>Incompatible modules</source>
-        <target state="needs-translation">Incompatible modules</target>
+        <target state="final">Nekompatibilní moduly</target>
         <note>views/templates/dialogs/dialog-modules-report-content.html.twig:21</note>
       </trans-unit>
-      <trans-unit id="a2f2ae6fb116cc882e42e086867126cb">
+      <trans-unit id="a2f2ae6fb116cc882e42e086867126cb" approved="yes">
         <source>These modules are known to be incompatible with PrestaShop %version%. They will be uninstalled before updating the store.</source>
-        <target state="needs-translation">These modules are known to be incompatible with PrestaShop %version%. They will be uninstalled before updating the store.</target>
+        <target state="final">O těchto modulech je známo, že nejsou kompatibilní s verzí PrestaShop %version%. Před aktualizací obchodu budou odinstalovány.</target>
         <note>views/templates/dialogs/dialog-modules-report-content.html.twig:22</note>
       </trans-unit>
-      <trans-unit id="5f3c4e259b57e20abaadfd71605aaf78">
+      <trans-unit id="5f3c4e259b57e20abaadfd71605aaf78" approved="yes">
         <source>Uncertain modules</source>
-        <target state="needs-translation">Uncertain modules</target>
+        <target state="final">Moduly s nejistou kompatibilitou</target>
         <note>views/templates/dialogs/dialog-modules-report-content.html.twig:30</note>
       </trans-unit>
-      <trans-unit id="df59317d953d72e1e708a2ef16c1c03f">
+      <trans-unit id="df59317d953d72e1e708a2ef16c1c03f" approved="yes">
         <source>The compatibility of the following modules with the destination version of PrestaShop cannot be checked. It could be because they are homemade or have been unlisted from the Marketplace. Please review them via the [1]Module Manager[/1].</source>
-        <target state="needs-translation">The compatibility of the following modules with the destination version of PrestaShop cannot be checked. It could be because they are homemade or have been unlisted from the Marketplace. Please review them via the [1]Module Manager[/1].</target>
+        <target state="final">Kompatibilitu následujících modulů s cílovou verzí PrestaShopu nelze ověřit. Může se jednat o moduly vyvinuté na míru nebo o moduly, které byly staženy z PrestaShop Marketplace. Zkontrolujte je prosím ve [1]Správci modulů[/1].</target>
         <note>views/templates/dialogs/dialog-modules-report-content.html.twig:31</note>
       </trans-unit>
       <trans-unit id="845ceb9fbcd6f7a5e5b55c0fc0264c3b" approved="yes">
@@ -2111,9 +2111,9 @@
         <target state="final">Poslat chybové hlášení</target>
         <note>views/templates/dialogs/dialog-error-report.html.twig:85</note>
       </trans-unit>
-      <trans-unit id="c3eb5c3b9018d75cb7032deb99fe43e9">
+      <trans-unit id="c3eb5c3b9018d75cb7032deb99fe43e9" approved="yes">
         <source>I understand</source>
-        <target state="needs-translation">I understand</target>
+        <target state="final">Rozumím</target>
         <note>views/templates/dialogs/dialog-modules-report.html.twig:45</note>
       </trans-unit>
       <trans-unit id="145fb1b6e329f327f5da09ba6843675b" approved="yes">
