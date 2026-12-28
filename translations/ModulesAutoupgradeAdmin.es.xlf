@@ -2,9 +2,9 @@
 <xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
   <file original="messages" source-language="en" target-language="es-ES" datatype="plaintext">
     <body>
-      <trans-unit id="b1a6ad8756c2f4d98bf70737d0aefcf0">
+      <trans-unit id="b1a6ad8756c2f4d98bf70737d0aefcf0" approved="yes">
         <source>The recommended version of PrestaShop to which you can update your store, based on its PHP version.</source>
-        <target state="needs-translation">The recommended version of PrestaShop to which you can update your store, based on its PHP version.</target>
+        <target state="final">La versión recomendada de PrestaShop a la que puedes actualizar tu tienda, en función de su versión de PHP.</target>
         <note>controllers/admin/self-managed/UpdatePageVersionChoiceController.php:81</note>
       </trans-unit>
       <trans-unit id="c810616e41e5c7d30bf8bfd118405833" approved="yes">
@@ -29,17 +29,17 @@
       </trans-unit>
       <trans-unit id="064903b5aa01cf4bc4e5c073d9917678" approved="yes">
         <source>List of core alterations</source>
-        <target state="final">Lista de  modificaciones del core </target>
+        <target state="final">Lista de modificaciones del núcleo</target>
         <note>controllers/admin/self-managed/UpdatePageVersionChoiceController.php:293</note>
       </trans-unit>
       <trans-unit id="673cc49de07389091a77d1872687cf64" approved="yes">
         <source>Some core files have been altered, customization made on these files will be lost during the update.</source>
-        <target state="final">Se han cambiado algunos archivos core, la personalización realizada en estos archivos se perderá durante la actualización.</target>
+        <target state="final">Se han modificado algunos archivos del núcleo; la personalización realizada en estos archivos se perderá durante la actualización.</target>
         <note>controllers/admin/self-managed/UpdatePageVersionChoiceController.php:294</note>
       </trans-unit>
-      <trans-unit id="cc62d51d5284a54eea4e1c558c54d164">
+      <trans-unit id="cc62d51d5284a54eea4e1c558c54d164" approved="yes">
         <source>Some modules require your attention</source>
-        <target state="needs-translation">Some modules require your attention</target>
+        <target state="final">Algunos módulos requieren tu atención</target>
         <note>controllers/admin/self-managed/UpdatePageVersionChoiceController.php:320</note>
       </trans-unit>
       <trans-unit id="3e520d769e66a4dcdf43029803ab4e8e" approved="yes">
@@ -67,14 +67,14 @@
         <target state="final">El módulo %s requiere PHP %s para funcionar correctamente. Actualiza la configuración de tu servidor.</target>
         <note>controllers/admin/AdminSelfUpgradeController.php:238</note>
       </trans-unit>
-      <trans-unit id="d0749aaba8b833466dfcbb0428e4f89c">
+      <trans-unit id="d0749aaba8b833466dfcbb0428e4f89c" approved="yes">
         <source>SUCCESS</source>
-        <target state="needs-translation">SUCCESS</target>
+        <target state="final">ÉXITO</target>
         <note>controllers/admin/AdminSelfUpgradeController.php:301</note>
       </trans-unit>
-      <trans-unit id="b9e14d9b2886bcff408b85aefa780419">
+      <trans-unit id="b9e14d9b2886bcff408b85aefa780419" approved="yes">
         <source>FAILED</source>
-        <target state="needs-translation">FAILED</target>
+        <target state="final">FALLIDO</target>
         <note>controllers/admin/AdminSelfUpgradeController.php:302</note>
       </trans-unit>
       <trans-unit id="b5ffb77b13ab03298982a49842ce78aa" approved="yes">
@@ -119,7 +119,7 @@
       </trans-unit>
       <trans-unit id="12473a5949de1a1cd37806a14a56dbde" approved="yes">
         <source>Keeping overrides in place</source>
-        <target state="final">Manteniendo overrides </target>
+        <target state="final">Manteniendo los overrides</target>
         <note>classes/UpgradeTools/CoreUpgrader/CoreUpgrader.php:125</note>
       </trans-unit>
       <trans-unit id="ed176ad3db6e004d4c272928acf3d0ac" approved="yes">
@@ -234,15 +234,15 @@
         <target state="final">Se ha generado la caché del núcleo para evitar conflictos de dependencias.</target>
         <note>classes/UpgradeTools/CoreUpgrader/CoreUpgrader.php:856</note>
       </trans-unit>
-      <trans-unit id="9f945625e3bed4ad1a3705cc870621b3">
+      <trans-unit id="9f945625e3bed4ad1a3705cc870621b3" approved="yes">
         <source>Installing assets</source>
-        <target state="needs-translation">Installing assets</target>
+        <target state="final">Instalando recursos</target>
         <note>classes/UpgradeTools/CoreUpgrader/CoreUpgrader.php:870</note>
       </trans-unit>
-      <trans-unit id="fda947e0147088b902c60871a248b020">
+      <trans-unit id="fda947e0147088b902c60871a248b020" approved="yes">
         <source>A code %d was returned while installing assets: 
  %s</source>
-        <target state="needs-translation">A code %d was returned while installing assets: 
+        <target state="final">Se devolvió un código %d al instalar los recursos: 
  %s</target>
         <note>classes/UpgradeTools/CoreUpgrader/CoreUpgrader.php:890</note>
       </trans-unit>
@@ -276,9 +276,9 @@
         <target state="final">Archivo de parámetros actualizado</target>
         <note>classes/UpgradeTools/CoreUpgrader/CoreUpgrader81.php:46</note>
       </trans-unit>
-      <trans-unit id="937d91d4e4841642c0829b87e1701e3b">
+      <trans-unit id="937d91d4e4841642c0829b87e1701e3b" approved="yes">
         <source>Unable to register the core service stub for %s during the update: %s</source>
-        <target state="needs-translation">Unable to register the core service stub for %s during the update: %s</target>
+        <target state="final">No se puede registrar el stub del servicio del núcleo para %s durante la actualización: %s</target>
         <note>classes/UpgradeTools/CoreUpgrader/CoreServiceStub/CoreServiceStubRegistrar.php:64</note>
       </trans-unit>
       <trans-unit id="141ff76ab0d97a8ec25a295f763c9acc" approved="yes">
@@ -308,7 +308,7 @@
       </trans-unit>
       <trans-unit id="9e25d028554081cd5afb26eaf99dbd9e" approved="yes">
         <source>%variablename% variable missing in file %filename%. Merge skipped.</source>
-        <target state="final">Variable %variablename% no se encuentra en el archivo %filename%. Se omitió la fusión.</target>
+        <target state="final">Falta la variable %variablename% en el archivo %filename%. Se omitió la fusión.</target>
         <note>classes/UpgradeTools/Translation.php:114</note>
       </trans-unit>
       <trans-unit id="688481c74263a37393118aff2b012987" approved="yes">
@@ -326,9 +326,9 @@
         <target state="final">Directorio %s vaciado</target>
         <note>classes/UpgradeTools/CacheCleaner.php:63</note>
       </trans-unit>
-      <trans-unit id="5fb8f27ac131c02da5260fbbcc88bddc">
+      <trans-unit id="5fb8f27ac131c02da5260fbbcc88bddc" approved="yes">
         <source>Could not fully clear directory %s: %s. Some cache files may be locked by running processes.</source>
-        <target state="needs-translation">Could not fully clear directory %s: %s. Some cache files may be locked by running processes.</target>
+        <target state="final">No se ha podido vaciar por completo el directorio %s: %s. Es posible que algunos archivos de caché estén bloqueados por procesos en ejecución.</target>
         <note>classes/UpgradeTools/CacheCleaner.php:66</note>
       </trans-unit>
       <trans-unit id="de4c47f6bfc2283a2424f2e4610e06ea" approved="yes">
@@ -353,7 +353,7 @@
       </trans-unit>
       <trans-unit id="7a0dd1e622442e88dc5c8cf1520997b4" approved="yes">
         <source>Invalid contents from provider (Got an XML file).</source>
-        <target state="final">Contenido no válido del proveedor (Obtuvo un archivo XML).</target>
+        <target state="final">Contenido no válido del proveedor (se obtuvo un archivo XML).</target>
         <note>classes/UpgradeTools/Module/ModuleDownloader.php:110</note>
       </trans-unit>
       <trans-unit id="ffecf7f010dec7170bcc2749d49c41ff" approved="yes">
@@ -378,7 +378,7 @@
       </trans-unit>
       <trans-unit id="84d66da5dc8362f2103d65efdb405865" approved="yes">
         <source>Module %s version could not be updated. Database might be unavailable.</source>
-        <target state="final">No se pudo actualizar la versión del módulo %s . La base de datos podría no estar disponible.</target>
+        <target state="final">No se pudo actualizar la versión del módulo %s. La base de datos podría no estar disponible.</target>
         <note>classes/UpgradeTools/Module/ModuleMigration.php:116</note>
       </trans-unit>
       <trans-unit id="911a8f7a6f03e27072bf825463ac5a7e" approved="yes">
@@ -463,7 +463,7 @@
       </trans-unit>
       <trans-unit id="c2bcd4d44d646c47753473ff94cc66ac" approved="yes">
         <source>Opening backup database file %filename% in %extension% mode</source>
-        <target state="final">Apertura del archivo de base de datos de respaldo %filename% en modo %extension%</target>
+        <target state="final">Abriendo el archivo de copia de seguridad de la base de datos %filename% en modo %extension%</target>
         <note>classes/Task/Restore/RestoreDatabase.php:139</note>
       </trans-unit>
       <trans-unit id="5ce67d010ab9c98ae1dbd6b5ea149982" approved="yes">
@@ -478,7 +478,7 @@
       </trans-unit>
       <trans-unit id="7ead6886c2e0fb40e873da8426e80988" approved="yes">
         <source>%s file(s) will be removed before restoring the backup files.</source>
-        <target state="final">Se eliminarán %s archivos antes de restaurar los archivos de respaldo.</target>
+        <target state="final">Se eliminarán %s archivo(s) antes de restaurar los archivos de la copia de seguridad.</target>
         <note>classes/Task/Restore/RestoreFiles.php:63</note>
       </trans-unit>
       <trans-unit id="52c69c0d7cf5eea4c9a8a65e3453370c" approved="yes">
@@ -513,12 +513,12 @@
       </trans-unit>
       <trans-unit id="3fdd2bbfdfb85efef6dd8029183d9311" approved="yes">
         <source>File %s is missing: unable to restore files. Operation aborted.</source>
-        <target state="final">Falta el archivo %s : no se pueden restaurar los archivos. Operación cancelada.</target>
+        <target state="final">Falta el archivo %s: no se pueden restaurar los archivos. Operación cancelada.</target>
         <note>classes/Task/Restore/RestoreInitialization.php:63</note>
       </trans-unit>
       <trans-unit id="63427da10dfe2dc64d1e9bc666ccc65c" approved="yes">
         <source>No backup database files found: it would be impossible to restore the database. Operation aborted.</source>
-        <target state="final">No se encontraron archivos de backup de la base de datos: sería imposible restaurarla. Operación cancelada.</target>
+        <target state="final">No se encontraron archivos de copia de seguridad de la base de datos: sería imposible restaurarla. Operación cancelada.</target>
         <note>classes/Task/Restore/RestoreInitialization.php:80</note>
       </trans-unit>
       <trans-unit id="0438424c05d45646dc089ef15df7e0e2" approved="yes">
@@ -558,22 +558,22 @@
       </trans-unit>
       <trans-unit id="555231214d7c729089e80f561e118f45" approved="yes">
         <source>Backup directory is not writable (%path%).</source>
-        <target state="final">El directorio de respaldo no se puede escribir (%path%).</target>
+        <target state="final">El directorio de copias de seguridad no tiene permisos de escritura (%path%).</target>
         <note>classes/Task/Backup/BackupDatabase.php:265</note>
       </trans-unit>
       <trans-unit id="d721e1d318aff72741125f97535b8ac7" approved="yes">
         <source>No valid tables were found to back up. Backup of database canceled.</source>
-        <target state="final">No se encontraron tablas válidas para respaldar. Se canceló la copia de seguridad de la base de datos.</target>
+        <target state="final">No se encontraron tablas válidas para incluir en la copia de seguridad. Se canceló la copia de seguridad de la base de datos.</target>
         <note>classes/Task/Backup/BackupDatabase.php:281</note>
       </trans-unit>
       <trans-unit id="d12ae4e7f0d20f4a4ca357d48e42877e" approved="yes">
         <source>Backup file %s already exists. Operation aborted.</source>
-        <target state="final">El archivo de respaldo %s ya existe. Operación cancelada.</target>
+        <target state="final">El archivo de copia de seguridad %s ya existe. Operación cancelada.</target>
         <note>classes/Task/Backup/BackupDatabase.php:326</note>
       </trans-unit>
       <trans-unit id="d82896159c60199272e5ea481a733eba" approved="yes">
         <source>Unable to create backup database file %s.</source>
-        <target state="final">No se puede crear el archivo de base de datos de respaldo %s.</target>
+        <target state="final">No se puede crear el archivo de copia de seguridad de la base de datos %s.</target>
         <note>classes/Task/Backup/BackupDatabase.php:340</note>
       </trans-unit>
       <trans-unit id="f39b870765d50b64ba7a6facea83010d" approved="yes">
@@ -593,7 +593,7 @@
       </trans-unit>
       <trans-unit id="9bebecbf68b6ce5a6d656c5ea793b762" approved="yes">
         <source>Backup files in progress. %d files left</source>
-        <target state="final">Archivos de respaldo en proceso. Quedan %d archivos</target>
+        <target state="final">Copia de seguridad de archivos en curso. Quedan %d archivos</target>
         <note>classes/Task/Backup/BackupFiles.php:55</note>
       </trans-unit>
       <trans-unit id="189c2b1a17529c88f5d6f297a4b59ebe" approved="yes">
@@ -601,19 +601,19 @@
         <target state="final">No se ha establecido el nombre de la copia de seguridad</target>
         <note>classes/Task/Backup/BackupFiles.php:80</note>
       </trans-unit>
-      <trans-unit id="01cbdf3c15b22c4e523c72ff9eed28ed">
+      <trans-unit id="01cbdf3c15b22c4e523c72ff9eed28ed" approved="yes">
         <source>Unable to find files to backup.</source>
-        <target state="needs-translation">Unable to find files to backup.</target>
+        <target state="final">No se pueden encontrar archivos para incluir en la copia de seguridad.</target>
         <note>classes/Task/Backup/BackupFiles.php:94</note>
       </trans-unit>
-      <trans-unit id="fe6475f6cb470a23f0cee929f9cb92b7">
+      <trans-unit id="fe6475f6cb470a23f0cee929f9cb92b7" approved="yes">
         <source>%s files will be added to the backup.</source>
-        <target state="needs-translation">%s files will be added to the backup.</target>
+        <target state="final">Se agregarán %s archivos a la copia de seguridad.</target>
         <note>classes/Task/Backup/BackupFiles.php:100</note>
       </trans-unit>
       <trans-unit id="88b3ca1ea582b35668b5ed49bbf8206b" approved="yes">
         <source>Backup completed successfully.</source>
-        <target state="final">Copia de seguridad completada exitosamente.</target>
+        <target state="final">Copia de seguridad completada correctamente.</target>
         <note>classes/Task/Backup/BackupComplete.php:44</note>
       </trans-unit>
       <trans-unit id="4bf9d5ef55fcefa2b09d76e729f9c273" approved="yes">
@@ -638,7 +638,7 @@
       </trans-unit>
       <trans-unit id="c5ada796f937732385b6594d7364b69a" approved="yes">
         <source>Updating database data and structure</source>
-        <target state="final">Actualizando base de datos y estructura</target>
+        <target state="final">Actualizando datos y estructura de la base de datos</target>
         <note>classes/Task/Update/UpdateDatabase.php:112</note>
       </trans-unit>
       <trans-unit id="de4026a3fc9813c32f3a247370c29f54" approved="yes">
@@ -666,9 +666,9 @@
         <target state="final">Ya tienes la versión %s.</target>
         <note>classes/Task/Update/UpdateDatabase.php:157</note>
       </trans-unit>
-      <trans-unit id="b5a70dbba513a87e5c63004a7b2497c6">
+      <trans-unit id="b5a70dbba513a87e5c63004a7b2497c6" approved="yes">
         <source>Starting update module %module%...</source>
-        <target state="needs-translation">Starting update module %module%...</target>
+        <target state="final">Iniciando la actualización del módulo %module%...</target>
         <note>classes/Task/Update/UpdateModules.php:52</note>
       </trans-unit>
       <trans-unit id="798df2395d946f1f5b75ef9f6d8d8b1e" approved="yes">
@@ -681,19 +681,19 @@
         <target state="final">El módulo %s no necesita ser migrado. El módulo está actualizado.</target>
         <note>classes/Task/Update/UpdateModules.php:69</note>
       </trans-unit>
-      <trans-unit id="b17649adf2e759eb5db22e0c91958eaa">
+      <trans-unit id="b17649adf2e759eb5db22e0c91958eaa" approved="yes">
         <source>%s modules updates to apply.</source>
-        <target state="needs-translation">%s modules updates to apply.</target>
+        <target state="final">Hay %s actualizaciones de módulos para aplicar.</target>
         <note>classes/Task/Update/UpdateModules.php:99</note>
       </trans-unit>
-      <trans-unit id="cfd6bda6fb64bc6b8d8a8337d2ba2a42">
+      <trans-unit id="cfd6bda6fb64bc6b8d8a8337d2ba2a42" approved="yes">
         <source>The list of modules to upgrade is missing. Did you run the step DownloadModules?</source>
-        <target state="needs-translation">The list of modules to upgrade is missing. Did you run the step DownloadModules?</target>
+        <target state="final">Falta la lista de módulos a actualizar. ¿Has ejecutado el paso DownloadModules?</target>
         <note>classes/Task/Update/UpdateModules.php:116</note>
       </trans-unit>
       <trans-unit id="5775d9e6d353c11bc7c6fe21776d3b2c" approved="yes">
         <source>%s modules will be updated.</source>
-        <target state="final">Los módulos %s se actualizarán.</target>
+        <target state="final">Se actualizarán %s módulos.</target>
         <note>classes/Task/Update/UpdateModules.php:124</note>
       </trans-unit>
       <trans-unit id="d47b7d2553af843c2c037185c0279268" approved="yes">
@@ -701,54 +701,54 @@
         <target state="final">Todos los módulos han sido actualizados.</target>
         <note>classes/Task/Update/UpdateModules.php:151</note>
       </trans-unit>
-      <trans-unit id="5574e4f4b972ec0bf397c923464d9867">
+      <trans-unit id="5574e4f4b972ec0bf397c923464d9867" approved="yes">
         <source>Uninstalling module %module%...</source>
-        <target state="needs-translation">Uninstalling module %module%...</target>
+        <target state="final">Desinstalando el módulo %module%...</target>
         <note>classes/Task/Update/UninstallModules.php:38</note>
       </trans-unit>
-      <trans-unit id="a4a6e7a30a31bf426e8110f90baf8392">
+      <trans-unit id="a4a6e7a30a31bf426e8110f90baf8392" approved="yes">
         <source>An error occurred while uninstalling the module %s. Uninstall it manually then try again.</source>
-        <target state="needs-translation">An error occurred while uninstalling the module %s. Uninstall it manually then try again.</target>
+        <target state="final">Se ha producido un error al desinstalar el módulo %s. Desinstálalo manualmente e inténtalo de nuevo.</target>
         <note>classes/Task/Update/UninstallModules.php:49</note>
       </trans-unit>
-      <trans-unit id="669a840ddbeb05836c2c8fe43ee39473">
+      <trans-unit id="669a840ddbeb05836c2c8fe43ee39473" approved="yes">
         <source>Module %module% is uninstalled.</source>
-        <target state="needs-translation">Module %module% is uninstalled.</target>
+        <target state="final">El módulo %module% se ha desinstalado.</target>
         <note>classes/Task/Update/UninstallModules.php:52</note>
       </trans-unit>
-      <trans-unit id="dafc4ac0ed65db9809cdb89934c3597f">
+      <trans-unit id="dafc4ac0ed65db9809cdb89934c3597f" approved="yes">
         <source>%s modules left to uninstall.</source>
-        <target state="needs-translation">%s modules left to uninstall.</target>
+        <target state="final">Quedan %s módulos por desinstalar.</target>
         <note>classes/Task/Update/UninstallModules.php:70</note>
       </trans-unit>
-      <trans-unit id="48ac69e05d5b01cc058467d6a2ceba05">
+      <trans-unit id="48ac69e05d5b01cc058467d6a2ceba05" approved="yes">
         <source>All modules have been uninstalled.</source>
-        <target state="needs-translation">All modules have been uninstalled.</target>
+        <target state="final">Todos los módulos se han desinstalado.</target>
         <note>classes/Task/Update/UninstallModules.php:75</note>
       </trans-unit>
-      <trans-unit id="74cb59cc93b0a8c9a64589150b29f9d2">
+      <trans-unit id="74cb59cc93b0a8c9a64589150b29f9d2" approved="yes">
         <source>Uninstalling incompatible modules is disabled. Skipping to the next step.</source>
-        <target state="needs-translation">Uninstalling incompatible modules is disabled. Skipping to the next step.</target>
+        <target state="final">La desinstalación de módulos incompatibles está desactivada. Pasando al siguiente paso.</target>
         <note>classes/Task/Update/UninstallModules.php:101</note>
       </trans-unit>
-      <trans-unit id="057237f5489b5c68ba83093439cc5587">
+      <trans-unit id="057237f5489b5c68ba83093439cc5587" approved="yes">
         <source>Since this version of PrestaShop is not released to the public, the module compatibility check for uninstallation cannot be performed. Skipping to the next step.</source>
-        <target state="needs-translation">Since this version of PrestaShop is not released to the public, the module compatibility check for uninstallation cannot be performed. Skipping to the next step.</target>
+        <target state="final">Dado que esta versión de PrestaShop no se ha publicado oficialmente, no se puede realizar la comprobación de compatibilidad de módulos para su desinstalación. Pasando al siguiente paso.</target>
         <note>classes/Task/Update/UninstallModules.php:103</note>
       </trans-unit>
-      <trans-unit id="a69ed524ced858a2d790fdaccb139cb0">
+      <trans-unit id="a69ed524ced858a2d790fdaccb139cb0" approved="yes">
         <source>Checking modules compatibility with PrestaShop %s and uninstalling incompatible ones.</source>
-        <target state="needs-translation">Checking modules compatibility with PrestaShop %s and uninstalling incompatible ones.</target>
+        <target state="final">Comprobando la compatibilidad de los módulos con PrestaShop %s y desinstalando los incompatibles.</target>
         <note>classes/Task/Update/UninstallModules.php:115</note>
       </trans-unit>
-      <trans-unit id="7936efd0bb368052d140848962efbde8">
+      <trans-unit id="7936efd0bb368052d140848962efbde8" approved="yes">
         <source>Could not check compatibility of module %s with the Marketplace API.</source>
-        <target state="needs-translation">Could not check compatibility of module %s with the Marketplace API.</target>
+        <target state="final">No se ha podido comprobar la compatibilidad del módulo %s con la API del Marketplace.</target>
         <note>classes/Task/Update/UninstallModules.php:135</note>
       </trans-unit>
-      <trans-unit id="1bb3417aa4ddeb45d58d8cfa775c0a25">
+      <trans-unit id="1bb3417aa4ddeb45d58d8cfa775c0a25" approved="yes">
         <source>%nbOfModules% incompatible modules with PrestaShop %version% will be uninstalled.</source>
-        <target state="needs-translation">%nbOfModules% incompatible modules with PrestaShop %version% will be uninstalled.</target>
+        <target state="final">Se desinstalarán %nbOfModules% módulos incompatibles con PrestaShop %version%.</target>
         <note>classes/Task/Update/UninstallModules.php:156</note>
       </trans-unit>
       <trans-unit id="57d362fe2965e2071229eeaf44ae1f5b" approved="yes">
@@ -773,7 +773,7 @@
       </trans-unit>
       <trans-unit id="c308874e9b5347709e9dc8bad11d8198" approved="yes">
         <source>File extraction complete. Now updating files...</source>
-        <target state="final">Extracción de archivo completa. Actualizando archivos...</target>
+        <target state="final">Extracción de archivos completada. Actualizando archivos...</target>
         <note>classes/Task/Update/Unzip.php:113</note>
       </trans-unit>
       <trans-unit id="64d7e13ba8bcd0c4a6977cf271577a03" approved="yes">
@@ -823,7 +823,7 @@
       </trans-unit>
       <trans-unit id="53be0a7251b3bd0de81f488687bc0464" approved="yes">
         <source>Download directory has been emptied</source>
-        <target state="final">El directorio download ha sido vaciado</target>
+        <target state="final">El directorio de descarga ha sido vaciado</target>
         <note>classes/Task/Update/Download.php:55</note>
       </trans-unit>
       <trans-unit id="5385901e5bed459563860e2f08a90a1c" approved="yes">
@@ -903,7 +903,7 @@
       </trans-unit>
       <trans-unit id="7cfde7149c7a53bbbe854a0562ac0807" approved="yes">
         <source>The translation files have not been merged into file %filename%. Switch to copy %filename%.</source>
-        <target state="final">Los archivos de traducción no se han combinado con el archivo %filename%. Cambiar a la copia %filename%.</target>
+        <target state="final">Los archivos de traducción no se han fusionado en el archivo %filename%. Se procede a copiar %filename%.</target>
         <note>classes/Task/Update/UpdateFiles.php:163</note>
       </trans-unit>
       <trans-unit id="b8db10001e04b8f947415aeb8b8fd19f" approved="yes">
@@ -923,12 +923,12 @@
       </trans-unit>
       <trans-unit id="20aed4fb9f6ee15bc601227bbfb85acd" approved="yes">
         <source>Could not assert the folder %s contains a valid PrestaShop release, exiting.</source>
-        <target state="final">No se pudo segurar que la carpeta %s contenga una versión válida de PrestaShop, saliendo.</target>
+        <target state="final">No se pudo asegurar que la carpeta %s contenga una versión válida de PrestaShop, saliendo.</target>
         <note>classes/Task/Update/UpdateFiles.php:228</note>
       </trans-unit>
       <trans-unit id="312d54356778124e7ad6d8c7be6ff1a0" approved="yes">
         <source>A file may be missing, or the release is stored in a subfolder by mistake.</source>
-        <target state="final">Es posible que falte un archivo o que el lanzamiento de la descarga se almacene en una subcarpeta por error.</target>
+        <target state="final">Es posible que falte un archivo o que la versión esté almacenada en una subcarpeta por error.</target>
         <note>classes/Task/Update/UpdateFiles.php:229</note>
       </trans-unit>
       <trans-unit id="fa5d2fc42275582a8b7be9935084ad45" approved="yes">
@@ -948,7 +948,7 @@
       </trans-unit>
       <trans-unit id="ee2e293c4bce5a37e5925743d549af8e" approved="yes">
         <source>%s files will be updated.</source>
-        <target state="final">Los archivos %s se actualizarán.</target>
+        <target state="final">Se actualizarán %s archivos.</target>
         <note>classes/Task/Update/UpdateFiles.php:302</note>
       </trans-unit>
       <trans-unit id="78c6e760441165ec762746a0ab4b64cd" approved="yes">
@@ -956,9 +956,9 @@
         <target state="final">Comprobando actualizaciones del módulo %module%...</target>
         <note>classes/Task/Update/DownloadModules.php:48</note>
       </trans-unit>
-      <trans-unit id="02aa88e95ec55e649bdb3527659cd788">
+      <trans-unit id="02aa88e95ec55e649bdb3527659cd788" approved="yes">
         <source>No update available for %module%.</source>
-        <target state="needs-translation">No update available for %module%.</target>
+        <target state="final">No hay actualizaciones disponibles para %module%.</target>
         <note>classes/Task/Update/DownloadModules.php:54</note>
       </trans-unit>
       <trans-unit id="cf131dfbf6e4bd352b1e5ed65b169b0e" approved="yes">
@@ -966,14 +966,14 @@
         <target state="final">Quedan %s módulos por revisar.</target>
         <note>classes/Task/Update/DownloadModules.php:88</note>
       </trans-unit>
-      <trans-unit id="85519994af600a9ec6170ac135104983">
+      <trans-unit id="85519994af600a9ec6170ac135104983" approved="yes">
         <source>All modules have been downloaded.</source>
-        <target state="needs-translation">All modules have been downloaded.</target>
+        <target state="final">Todos los módulos se han descargado correctamente.</target>
         <note>classes/Task/Update/DownloadModules.php:93</note>
       </trans-unit>
-      <trans-unit id="211ecce5ac08f8152a2f1ee960bf6cb0">
+      <trans-unit id="211ecce5ac08f8152a2f1ee960bf6cb0" approved="yes">
         <source>%s installed modules will be checked.</source>
-        <target state="needs-translation">%s installed modules will be checked.</target>
+        <target state="final">Se comprobarán %s módulos instalados.</target>
         <note>classes/Task/Update/DownloadModules.php:137</note>
       </trans-unit>
       <trans-unit id="cd818c1af28e4f3df2000686b150648d" approved="yes">
@@ -1013,12 +1013,12 @@
       </trans-unit>
       <trans-unit id="da652b8ece8ba2da84d5f5116f6ef63e" approved="yes">
         <source>MD5 hash will be checked against %s</source>
-        <target state="final">Hash MD5 se cotejará con %s</target>
+        <target state="final">El hash MD5 se comprobará con %s</target>
         <note>classes/Task/Update/UpdateInitialization.php:79</note>
       </trans-unit>
-      <trans-unit id="64ace91c75e6a8dcba8262e5215df07f">
+      <trans-unit id="64ace91c75e6a8dcba8262e5215df07f" approved="yes">
         <source>OPCache configuration will be changed for the duration of the process.</source>
-        <target state="needs-translation">OPCache configuration will be changed for the duration of the process.</target>
+        <target state="final">La configuración de OPCache se cambiará mientras dure el proceso.</target>
         <note>classes/Task/Runner/ChainedTasks.php:181</note>
       </trans-unit>
       <trans-unit id="31098a445d00d6606542c429524f464f" approved="yes">
@@ -1053,7 +1053,7 @@
       </trans-unit>
       <trans-unit id="f06d0a5ba06e08a923c0b98a2e60203b" approved="yes">
         <source>, but ignoring as source and destination appear identical</source>
-        <target state="final">, pero ignorando que el origen y el destino parecen idénticos</target>
+        <target state="final">, pero se ignora porque el origen y el destino parecen idénticos</target>
         <note>classes/ZipAction.php:186</note>
       </trans-unit>
       <trans-unit id="1d5458f6e759798c246772cc7d39ffb0" approved="yes">
@@ -1063,12 +1063,12 @@
       </trans-unit>
       <trans-unit id="f6a4e177e838e889a3c9785d5286b7a6" approved="yes">
         <source>Could not extract link %file% from archive: %error%</source>
-        <target state="final">No se pudo extraer %file% del archivo: %error%</target>
+        <target state="final">No se pudo extraer el enlace %file% del archivo: %error%</target>
         <note>classes/ZipAction.php:215</note>
       </trans-unit>
       <trans-unit id="b6fadb405627a21f30cbe97d9f47d7a3" approved="yes">
         <source>Content of archive %zip% is extracted</source>
-        <target state="final">Se extrae el contenido del archivo %zip%</target>
+        <target state="final">Se ha extraído el contenido del archivo %zip%</target>
         <note>classes/ZipAction.php:229</note>
       </trans-unit>
       <trans-unit id="206e6b8346294e90dc99fa4c130afbcc" approved="yes">
@@ -1113,7 +1113,7 @@
       </trans-unit>
       <trans-unit id="3500ba09d0538297440ca620c9dd46bf" approved="yes">
         <source>Backup</source>
-        <target state="final">Backup</target>
+        <target state="final">Copia de seguridad</target>
         <note>classes/Twig/Steps/UpdateSteps.php:38</note>
       </trans-unit>
       <trans-unit id="06933067aafd48425d67bcb01bba5cb6" approved="yes">
@@ -1131,9 +1131,9 @@
         <target state="final">Error al recuperar datos de la API de distribución</target>
         <note>classes/Services/DistributionApiService.php:59</note>
       </trans-unit>
-      <trans-unit id="8749d103f0a98214ad61688208981068">
+      <trans-unit id="8749d103f0a98214ad61688208981068" approved="yes">
         <source>Invalid JSON from Distribution API: %s</source>
-        <target state="needs-translation">Invalid JSON from Distribution API: %s</target>
+        <target state="final">JSON no válido de la API de distribución: %s</target>
         <note>classes/Services/DistributionApiService.php:65</note>
       </trans-unit>
       <trans-unit id="90983283d1e14aa535ea65a1f9033115" approved="yes">
@@ -1141,19 +1141,19 @@
         <target state="final">No hay coincidencia de versión en la API de distribución para %s</target>
         <note>classes/Services/DistributionApiService.php:89</note>
       </trans-unit>
-      <trans-unit id="3bbfcfd53991e59d1f0386d4246c3428">
+      <trans-unit id="3bbfcfd53991e59d1f0386d4246c3428" approved="yes">
         <source>Unable to retrieve "%s" data from distribution API.</source>
-        <target state="needs-translation">Unable to retrieve "%s" data from distribution API.</target>
+        <target state="final">No se pueden recuperar los datos "%s" de la API de distribución.</target>
         <note>classes/Services/DistributionApiService.php:158</note>
       </trans-unit>
-      <trans-unit id="3a0cb36199a59d91de6c734a4863a03e">
+      <trans-unit id="3a0cb36199a59d91de6c734a4863a03e" approved="yes">
         <source>Error when retrieving data from Marketplace API</source>
-        <target state="needs-translation">Error when retrieving data from Marketplace API</target>
+        <target state="final">Error al recuperar datos de la API del Marketplace</target>
         <note>classes/Services/MarketplaceService.php:38</note>
       </trans-unit>
-      <trans-unit id="4e10cc2dd0db877fa0499eda7148974f">
+      <trans-unit id="4e10cc2dd0db877fa0499eda7148974f" approved="yes">
         <source>Unable to retrieve module %s information. Ignored.</source>
-        <target state="needs-translation">Unable to retrieve module %s information. Ignored.</target>
+        <target state="final">No se ha podido obtener la información del módulo %s. Se ha ignorado.</target>
         <note>classes/Services/MarketplaceService.php:44</note>
       </trans-unit>
       <trans-unit id="708a3f63d9d379278db1b2bb25f7b79b" approved="yes">
@@ -1253,7 +1253,7 @@
       </trans-unit>
       <trans-unit id="cf84e48841529f3b9972825d3ffe8dec" approved="yes">
         <source>Failed to generate private keys using openssl_pkey_new(). Please check your PHP configuration, especially the openssl.cafile setting, and ensure that the specified file exists and is accessible.</source>
-        <target state="final">No se pudieron generar claves privadas con openssl_pkey_new(). Revise su configuración de PHP, especialmente la configuración de openssl.cafile, y asegúrese de que el archivo especificado exista y sea accesible.</target>
+        <target state="final">No se pudieron generar claves privadas con openssl_pkey_new(). Comprueba tu configuración de PHP, especialmente la configuración de openssl.cafile, y asegúrate de que el archivo especificado exista y sea accesible.</target>
         <note>classes/UpgradeSelfCheck.php:346</note>
       </trans-unit>
       <trans-unit id="1f2d0f1827f406e61d44d41b8c3b9a53" approved="yes">
@@ -1263,17 +1263,17 @@
       </trans-unit>
       <trans-unit id="a99553cd5eff17f5895d093c44b5c430" approved="yes">
         <source>The version of PrestaShop does not match the one stored in database. Your database structure may not be up-to-date and/or the value of PS_VERSION_DB needs to be updated in the configuration table.</source>
-        <target state="final">La versión de PrestaShop no coincide con la almacenada en la base de datos. Su estructura de base de datos puede no estar actualizada y/o el valor de PS_VERSION_DB necesita ser actualizado en la tabla de configuración.</target>
+        <target state="final">La versión de PrestaShop no coincide con la almacenada en la base de datos. Tu estructura de base de datos puede no estar actualizada y/o el valor de PS_VERSION_DB necesita actualizarse en la tabla de configuración.</target>
         <note>classes/UpgradeSelfCheck.php:357</note>
       </trans-unit>
       <trans-unit id="dcdd2ee47b461e33517dd76f32aaea84" approved="yes">
         <source>Updates to this PrestaShop version are not officially supported by the Update Assistant module.</source>
-        <target state="final">Las actualizaciones de esta versión de PrestaShop no son compatibles oficialmente con el módulo Update Assistant.</target>
+        <target state="final">Las actualizaciones a esta versión de PrestaShop no cuentan con soporte oficial del módulo Update Assistant.</target>
         <note>classes/UpgradeSelfCheck.php:362</note>
       </trans-unit>
       <trans-unit id="68bb3863ee3524f0cfa0f13d5d2ee792" approved="yes">
         <source><![CDATA[Your current version of the module is out of date. Update now [1]Modules > Module Manager > Updates[/1]]]></source>
-        <target state="final"><![CDATA[Tu versión actual del módulo no está actualizada. Actualízala ahora [1]Módulos > Administrador de módulos > Actualizaciones[/1]]]></target>
+        <target state="final"><![CDATA[Tu versión actual del módulo no está actualizada. Actualízala ahora [1]Módulos > Gestor de módulos > Actualizaciones[/1]]]></target>
         <note>classes/UpgradeSelfCheck.php:380</note>
       </trans-unit>
       <trans-unit id="e95e7ec14a924e726e71503f90468a66" approved="yes">
@@ -1303,17 +1303,17 @@
       </trans-unit>
       <trans-unit id="d56247f7a1c66e65f265b936b6d26dd9" approved="yes">
         <source>We were unable to fetch missing or altered files. In these conditions, your store cannot be updated to avoid any further bugs.</source>
-        <target state="final">No se han podido recuperar los archivos que faltan o se modificaron. En estas circunstancias,  tu tienda no se puede actualizar para evitar más bugs.</target>
+        <target state="final">No se han podido recuperar los archivos que faltan o se han modificado. En estas circunstancias, tu tienda no se puede actualizar para evitar más errores.</target>
         <note>classes/UpgradeSelfCheck.php:423</note>
       </trans-unit>
-      <trans-unit id="e0c819af7c918cea3b751702e09d23ce">
+      <trans-unit id="e0c819af7c918cea3b751702e09d23ce" approved="yes">
         <source>Some installed modules are incompatible or have uncertain compatibility with the target version. Incompatible ones will be uninstalled. [1]See the details[/1].</source>
-        <target state="needs-translation">Some installed modules are incompatible or have uncertain compatibility with the target version. Incompatible ones will be uninstalled. [1]See the details[/1].</target>
+        <target state="final">Algunos módulos instalados son incompatibles o tienen una compatibilidad incierta con la versión de destino. Los incompatibles se desinstalarán. [1]Ver los detalles[/1].</target>
         <note>classes/UpgradeSelfCheck.php:432</note>
       </trans-unit>
-      <trans-unit id="fe43fa982ad5723f80f1d91485bf0304">
+      <trans-unit id="fe43fa982ad5723f80f1d91485bf0304" approved="yes">
         <source>Some installed modules are incompatible or have uncertain compatibility with the target version. Incompatible ones will be uninstalled. Run bin/console %command%</source>
-        <target state="needs-translation">Some installed modules are incompatible or have uncertain compatibility with the target version. Incompatible ones will be uninstalled. Run bin/console %command%</target>
+        <target state="final">Algunos módulos instalados son incompatibles o tienen una compatibilidad incierta con la versión de destino. Los incompatibles se desinstalarán. Ejecuta bin/console %command%</target>
         <note>classes/UpgradeSelfCheck.php:434</note>
       </trans-unit>
       <trans-unit id="5ae505096414401ddbb2affa6620a869" approved="yes">
@@ -1323,7 +1323,7 @@
       </trans-unit>
       <trans-unit id="80c25611ea9134bac1da1d91eb03544a" approved="yes">
         <source>Both 'xml' and 'zip' files attributes must be provided to use the local channel.</source>
-        <target state="final">Se deben proporcionar los atributos de archivo 'XML' y 'ZIP' para utilizar el canal local.</target>
+        <target state="final">Se deben proporcionar los atributos de archivo 'xml' y 'zip' para utilizar el canal local.</target>
         <note>classes/Parameters/Validator/LocalChannelConfigurationValidator.php:96</note>
       </trans-unit>
       <trans-unit id="1d1a5763d2901dbd435b378358a149b4" approved="yes">
@@ -1338,7 +1338,7 @@
       </trans-unit>
       <trans-unit id="a9c58dc4da830f87b1f0cb9e2b6f8a1c" approved="yes">
         <source>We couldn't find a PrestaShop version in the XML file that was uploaded in your local archive. Please try again.</source>
-        <target state="final">No pudimos encontrar una versión de PrestaShop en el archivo XML que se cargó en su archivo local. Inténtelo nuevamente.</target>
+        <target state="final">No se pudo encontrar la versión de PrestaShop en el archivo XML que subiste a tu archivo local. Inténtalo de nuevo.</target>
         <note>classes/Parameters/Validator/LocalChannelConfigurationValidator.php:147</note>
       </trans-unit>
       <trans-unit id="9faf1391c6c018a5f5343bd509fe8e96" approved="yes">
@@ -1361,9 +1361,9 @@
         <target state="final">No se proporcionó ningún archivo XML</target>
         <note>classes/Parameters/Validator/UpdateConfigurationValidator.php:80</note>
       </trans-unit>
-      <trans-unit id="e1f14f4d3c6982641c551777d9100d93">
+      <trans-unit id="e1f14f4d3c6982641c551777d9100d93" approved="yes">
         <source>Zip or XML archives are only allowed with the local channel</source>
-        <target state="needs-translation">Zip or XML archives are only allowed with the local channel</target>
+        <target state="final">Los archivos Zip o XML solo están permitidos con el canal local</target>
         <note>classes/Parameters/Validator/UpdateConfigurationValidator.php:100</note>
       </trans-unit>
       <trans-unit id="8f6819dd1d8ef2e214833f667fe994b0" approved="yes">
@@ -1371,9 +1371,9 @@
         <target state="final">El valor debe ser un booleano para %s</target>
         <note>classes/Parameters/Validator/AbstractConfigurationValidator.php:34</note>
       </trans-unit>
-      <trans-unit id="dbdcb7ab425a6ee8dda8949f185b9407">
+      <trans-unit id="dbdcb7ab425a6ee8dda8949f185b9407" approved="yes">
         <source>Value must be an integer for %s</source>
-        <target state="needs-translation">Value must be an integer for %s</target>
+        <target state="final">El valor debe ser un número entero para %s</target>
         <note>classes/Parameters/Validator/AbstractConfigurationValidator.php:46</note>
       </trans-unit>
       <trans-unit id="0067de0b699a1ff27fe4faa758932986" approved="yes">
@@ -1388,7 +1388,7 @@
       </trans-unit>
       <trans-unit id="1c041a27877f172964552beef6c228e6" approved="yes">
         <source>Unknown configuration key '%s', Ignoring.</source>
-        <target state="final">Clave de configuración desconocida '%s', Ignorando.</target>
+        <target state="final">Clave de configuración desconocida '%s', ignorando.</target>
         <note>classes/Parameters/Loader/RestoreConfigurationLoader.php:23</note>
       </trans-unit>
       <trans-unit id="d70699057bcd09b03129da2391b47d67" approved="yes">
@@ -1438,7 +1438,7 @@
       </trans-unit>
       <trans-unit id="31ee024917b3be58355bbd3fbcb2eedd" approved="yes">
         <source>The minor releases introduce new backward-compatible features, security improvements and bug fixes.</source>
-        <target state="final">Las versiones menores introducen nuevas funciones de compatibilidad con versiones anteriores, mejoras de seguridad y correcciones de errores.</target>
+        <target state="final">Las versiones menores introducen nuevas características compatibles con versiones anteriores, mejoras de seguridad y correcciones de errores.</target>
         <note>views/templates/hooks/dialog-update-notification.html.twig:34</note>
       </trans-unit>
       <trans-unit id="562beba5e4769e797787408ae01e84f8" approved="yes">
@@ -1463,12 +1463,12 @@
       </trans-unit>
       <trans-unit id="fc95fedb22471990ecb3afbc23badc4a" approved="yes">
         <source>Bugs, security patches</source>
-        <target state="final">Bugs, parches de seguridad</target>
+        <target state="final">Corrección de errores, parches de seguridad</target>
         <note>views/templates/hooks/dialog-update-notification.html.twig:61</note>
       </trans-unit>
       <trans-unit id="a85e49f0a0baeee147f21c2ab87d0d41" approved="yes">
         <source>Bugs, security patches, new features</source>
-        <target state="final">Bugs, parches de seguridad, nuevas características</target>
+        <target state="final">Corrección de errores, parches de seguridad, nuevas características</target>
         <note>views/templates/hooks/dialog-update-notification.html.twig:63</note>
       </trans-unit>
       <trans-unit id="b6d5d804eba0eb1e3eba27e2b231ed24" approved="yes">
@@ -1531,19 +1531,19 @@
         <target state="final">No</target>
         <note>views/templates/components/render-switch.html.twig:24</note>
       </trans-unit>
-      <trans-unit id="5fb63579fc981698f97d55bfecb213ea">
+      <trans-unit id="5fb63579fc981698f97d55bfecb213ea" approved="yes">
         <source>Copy</source>
-        <target state="needs-translation">Copy</target>
+        <target state="final">Copiar</target>
         <note>views/templates/components/wrapper-copy.html.twig:9</note>
       </trans-unit>
-      <trans-unit id="6d6db52799620de23c1e87d00abde8c4">
+      <trans-unit id="6d6db52799620de23c1e87d00abde8c4" approved="yes">
         <source>Copied!</source>
-        <target state="needs-translation">Copied!</target>
+        <target state="final">¡Copiado!</target>
         <note>views/templates/components/wrapper-copy.html.twig:10</note>
       </trans-unit>
-      <trans-unit id="654866693fd91ce8e9764a218f569918">
+      <trans-unit id="654866693fd91ce8e9764a218f569918" approved="yes">
         <source>Recommended</source>
-        <target state="needs-translation">Recommended</target>
+        <target state="final">Recomendado</target>
         <note>views/templates/components/radio-card.html.twig:40</note>
       </trans-unit>
       <trans-unit id="fd27020a39b44ef689eb32970c365045" approved="yes">
@@ -1556,14 +1556,14 @@
         <target state="final">Comprobando requisitos...</target>
         <note>views/templates/components/radio-card.html.twig:72</note>
       </trans-unit>
-      <trans-unit id="3708306fafb324c17953c27ca6c90cd3">
+      <trans-unit id="3708306fafb324c17953c27ca6c90cd3" approved="yes">
         <source>Need a hand? Check [1]Update Assistant GitHub repository[/1].</source>
-        <target state="needs-translation">Need a hand? Check [1]Update Assistant GitHub repository[/1].</target>
+        <target state="final">¿Necesitas ayuda? Consulta el [1]repositorio de GitHub de Update Assistant[/1].</target>
         <note>views/templates/components/radio-card.html.twig:81</note>
       </trans-unit>
       <trans-unit id="12b7e9bd62f15c5f79030a36509eedf0" approved="yes">
         <source>Warning summary</source>
-        <target state="final">Resumen de advertencia</target>
+        <target state="final">Resumen de advertencias</target>
         <note>views/templates/components/logs-templates.html.twig:21</note>
       </trans-unit>
       <trans-unit id="e3ee0344bd3867921755578619b2ba43" approved="yes">
@@ -1586,9 +1586,9 @@
         <target state="final">Iniciando</target>
         <note>views/templates/components/logs-summary.html.twig:11</note>
       </trans-unit>
-      <trans-unit id="879b829806e94a3e875f90138cd47609">
+      <trans-unit id="879b829806e94a3e875f90138cd47609" approved="yes">
         <source>View error report</source>
-        <target state="needs-translation">View error report</target>
+        <target state="final">Ver informe de errores</target>
         <note>views/templates/components/form-open-error-report.html.twig:12</note>
       </trans-unit>
       <trans-unit id="15e90667b50b56b1f8a01bdb1190f3dc" approved="yes">
@@ -1658,7 +1658,7 @@
       </trans-unit>
       <trans-unit id="3758c107f9d68f5fb6d56486dab9f2d4" approved="yes">
         <source>Check requirements again</source>
-        <target state="final">Verifica los requisitos nuevamente</target>
+        <target state="final">Comprueba los requisitos de nuevo</target>
         <note>views/templates/components/check-requirements.html.twig:46</note>
       </trans-unit>
       <trans-unit id="e964dbbc34b653f925c68e27cd08141a" approved="yes">
@@ -1703,7 +1703,7 @@
       </trans-unit>
       <trans-unit id="c48b010e2f019b37cd748419f50a83c8" approved="yes">
         <source>Your files and database will be backed up.</source>
-        <target state="final">Se realizará un backup de tus archivos y base de datos.</target>
+        <target state="final">Se realizará una copia de seguridad de tus archivos y base de datos.</target>
         <note>views/templates/dialogs/dialog-backup.html.twig:9</note>
       </trans-unit>
       <trans-unit id="0b69cd55a690bee672a1fb91091222f1" approved="yes">
@@ -1711,19 +1711,19 @@
         <target state="final">Iniciar copia de seguridad</target>
         <note>views/templates/dialogs/dialog-backup.html.twig:25</note>
       </trans-unit>
-      <trans-unit id="f3853ee8774b31f719095d64b9d91a6a">
+      <trans-unit id="f3853ee8774b31f719095d64b9d91a6a" approved="yes">
         <source>These modules are known to be incompatible with PrestaShop %version%. Unless otherwise stated, they will be uninstalled before updating the store.</source>
-        <target state="needs-translation">These modules are known to be incompatible with PrestaShop %version%. Unless otherwise stated, they will be uninstalled before updating the store.</target>
+        <target state="final">Se sabe que estos módulos son incompatibles con PrestaShop %version%. Salvo que se indique lo contrario, se desinstalarán antes de actualizar la tienda.</target>
         <note>views/templates/dialogs/dialog-modules-report-content.html.twig:22</note>
       </trans-unit>
-      <trans-unit id="5f3c4e259b57e20abaadfd71605aaf78">
+      <trans-unit id="5f3c4e259b57e20abaadfd71605aaf78" approved="yes">
         <source>Uncertain modules</source>
-        <target state="needs-translation">Uncertain modules</target>
+        <target state="final">Módulos con compatibilidad incierta</target>
         <note>views/templates/dialogs/dialog-modules-report-content.html.twig:30</note>
       </trans-unit>
-      <trans-unit id="df59317d953d72e1e708a2ef16c1c03f">
+      <trans-unit id="df59317d953d72e1e708a2ef16c1c03f" approved="yes">
         <source>The compatibility of the following modules with the destination version of PrestaShop cannot be checked. It could be because they are homemade or have been unlisted from the Marketplace. Please review them via the [1]Module Manager[/1].</source>
-        <target state="needs-translation">The compatibility of the following modules with the destination version of PrestaShop cannot be checked. It could be because they are homemade or have been unlisted from the Marketplace. Please review them via the [1]Module Manager[/1].</target>
+        <target state="final">No se puede comprobar la compatibilidad de los siguientes módulos con la versión de destino de PrestaShop. Puede deberse a que son de desarrollo propio o a que se han retirado del Marketplace. Revísalos a través del [1]Gestor de módulos[/1].</target>
         <note>views/templates/dialogs/dialog-modules-report-content.html.twig:31</note>
       </trans-unit>
       <trans-unit id="845ceb9fbcd6f7a5e5b55c0fc0264c3b" approved="yes">
@@ -1741,9 +1741,9 @@
         <target state="final">Infórmate sobre tus datos y tus derechos</target>
         <note>views/templates/dialogs/dialog-error-report.html.twig:34</note>
       </trans-unit>
-      <trans-unit id="67e284e328576a5bcae09651d55018b6">
+      <trans-unit id="67e284e328576a5bcae09651d55018b6" approved="yes">
         <source>Error details</source>
-        <target state="needs-translation">Error details</target>
+        <target state="final">Detalles del error</target>
         <note>views/templates/dialogs/dialog-error-report.html.twig:45</note>
       </trans-unit>
       <trans-unit id="ea5957193770106ccbb79106b47c06a6" approved="yes">
@@ -1771,9 +1771,9 @@
         <target state="final">Enviar informe de errores</target>
         <note>views/templates/dialogs/dialog-error-report.html.twig:85</note>
       </trans-unit>
-      <trans-unit id="c3eb5c3b9018d75cb7032deb99fe43e9">
+      <trans-unit id="c3eb5c3b9018d75cb7032deb99fe43e9" approved="yes">
         <source>I understand</source>
-        <target state="needs-translation">I understand</target>
+        <target state="final">Entendido</target>
         <note>views/templates/dialogs/dialog-modules-report.html.twig:31</note>
       </trans-unit>
       <trans-unit id="2ca0ff94d146821c12f5340b117b9ecf" approved="yes">
@@ -1788,12 +1788,12 @@
       </trans-unit>
       <trans-unit id="4d7ff7fe82a3cec141ca2f2619b82794" approved="yes">
         <source>You are about to launch the update, do you want to continue?</source>
-        <target state="final">Estas a punto de lanzar la actualización, ¿deseas continuar?</target>
+        <target state="final">Estás a punto de lanzar la actualización, ¿deseas continuar?</target>
         <note>views/templates/dialogs/dialog-update.html.twig:23</note>
       </trans-unit>
-      <trans-unit id="f185f294f2e51bac7d0081abae8b2613">
+      <trans-unit id="f185f294f2e51bac7d0081abae8b2613" approved="yes">
         <source>I have made my own backup and can restore it manually if a problem occurs.</source>
-        <target state="needs-translation">I have made my own backup and can restore it manually if a problem occurs.</target>
+        <target state="final">He realizado mi propia copia de seguridad y puedo restaurarla manualmente si ocurre un problema.</target>
         <note>views/templates/dialogs/dialog-update.html.twig:33</note>
       </trans-unit>
       <trans-unit id="880d6ec7b06e1f403347a16afbca8335" approved="yes">
@@ -1808,12 +1808,12 @@
       </trans-unit>
       <trans-unit id="44e1fe4813ed848371c541e35e8422c3" approved="yes">
         <source>You are about to restore %backup_version% using the backup from %backup_date%.</source>
-        <target state="final">Está a punto de restaurar %backup_version% utilizando la copia de seguridad de %backup_date%.</target>
+        <target state="final">Estás a punto de restaurar %backup_version% utilizando la copia de seguridad de %backup_date%.</target>
         <note>views/templates/dialogs/dialog-restore-from-backup.html.twig:9</note>
       </trans-unit>
       <trans-unit id="2b3196ae5bc51de9273f565ca1fb9fef" approved="yes">
         <source>List of files missing</source>
-        <target state="final">Falta lista de archivos </target>
+        <target state="final">Lista de archivos que faltan</target>
         <note>views/templates/dialogs/dialog-tempered-files-content.html.twig:7</note>
       </trans-unit>
       <trans-unit id="845d6ad834a73165f8da00625a00dd76" approved="yes">
@@ -1836,9 +1836,9 @@
         <target state="final">Infórmate sobre tus datos y tus derechos</target>
         <note>views/templates/dialogs/dialog-error-report.html.twig:20</note>
       </trans-unit>
-      <trans-unit id="67e284e328576a5bcae09651d55018b6">
+      <trans-unit id="67e284e328576a5bcae09651d55018b6" approved="yes">
         <source>Error details</source>
-        <target state="needs-translation">Error details</target>
+        <target state="final">Detalles del error</target>
         <note>views/templates/dialogs/dialog-error-report.html.twig:31</note>
       </trans-unit>
       <trans-unit id="ea5957193770106ccbb79106b47c06a6" approved="yes">
@@ -1881,24 +1881,24 @@
         <target state="final">Ir al Gestor de módulos</target>
         <note>views/templates/dialogs/dialog-confirm-module-manager.html.twig:24</note>
       </trans-unit>
-      <trans-unit id="a57726370345e188c87f6bb493cf3e77">
+      <trans-unit id="a57726370345e188c87f6bb493cf3e77" approved="yes">
         <source>Incompatible modules</source>
-        <target state="needs-translation">Incompatible modules</target>
+        <target state="final">Módulos incompatibles</target>
         <note>views/templates/dialogs/dialog-modules-report-content.html.twig:7</note>
       </trans-unit>
-      <trans-unit id="a2f2ae6fb116cc882e42e086867126cb">
+      <trans-unit id="a2f2ae6fb116cc882e42e086867126cb" approved="yes">
         <source>These modules are known to be incompatible with PrestaShop %version%. They will be uninstalled before updating the store.</source>
-        <target state="needs-translation">These modules are known to be incompatible with PrestaShop %version%. They will be uninstalled before updating the store.</target>
+        <target state="final">Se sabe que estos módulos son incompatibles con PrestaShop %version%. Se desinstalarán antes de actualizar la tienda.</target>
         <note>views/templates/dialogs/dialog-modules-report-content.html.twig:8</note>
       </trans-unit>
-      <trans-unit id="5f3c4e259b57e20abaadfd71605aaf78">
+      <trans-unit id="5f3c4e259b57e20abaadfd71605aaf78" approved="yes">
         <source>Uncertain modules</source>
-        <target state="needs-translation">Uncertain modules</target>
+        <target state="final">Módulos con compatibilidad incierta</target>
         <note>views/templates/dialogs/dialog-modules-report-content.html.twig:16</note>
       </trans-unit>
-      <trans-unit id="590618980a6eee9c825440133b7c591f">
+      <trans-unit id="590618980a6eee9c825440133b7c591f" approved="yes">
         <source>The compatibility of the following modules with the destination version of PrestaShop could not be verified using data from the PrestaShop Marketplace. Please review them via the [1]Module Manager[/1] and confirm their compatibility with their developers.</source>
-        <target state="needs-translation">The compatibility of the following modules with the destination version of PrestaShop could not be verified using data from the PrestaShop Marketplace. Please review them via the [1]Module Manager[/1] and confirm their compatibility with their developers.</target>
+        <target state="final">No se ha podido verificar la compatibilidad de los siguientes módulos con la versión de destino de PrestaShop utilizando los datos de PrestaShop Marketplace. Revísalos a través del [1]Gestor de módulos[/1] y confirma su compatibilidad con sus desarrolladores.</target>
         <note>views/templates/dialogs/dialog-modules-report-content.html.twig:17</note>
       </trans-unit>
       <trans-unit id="3d6cd7dd6feb249f99dd689ec7db7e81" approved="yes">
@@ -1923,7 +1923,7 @@
       </trans-unit>
       <trans-unit id="e6196201ba7431ba94d3bac5d6af97c8" approved="yes">
         <source>%startbold%Open the developer documentation%endbold% to keep this checklist at-hand.</source>
-        <target state="final">%startbold%Oabre la documentación para desarrolladores%endbold% para tener esta lista de verificación a mano.</target>
+        <target state="final">%startbold%Abre la documentación para desarrolladores%endbold% para tener esta lista de verificación a mano.</target>
         <note>views/templates/steps/post-update.html.twig:28</note>
       </trans-unit>
       <trans-unit id="289390be5b219643de2f47be7d8b9c53" approved="yes">
@@ -1938,7 +1938,7 @@
       </trans-unit>
       <trans-unit id="6d7d6c549fa8457fb326a8ec0c1bfa4f" approved="yes">
         <source>If you can't access your back office, try emptying the cache.</source>
-        <target state="final">Si no puedes acceder a tu back office, intenta vaciar el caché.</target>
+        <target state="final">Si no puedes acceder a tu back office, intenta vaciar la caché.</target>
         <note>views/templates/steps/post-restore.html.twig:49</note>
       </trans-unit>
       <trans-unit id="fef46e5063ce3dc78b8ae64fa474241d" approved="yes">
@@ -1948,7 +1948,7 @@
       </trans-unit>
       <trans-unit id="4ba42d4d681d17d9bee2f6228c326069" approved="yes">
         <source>Open developer documentation</source>
-        <target state="final">Abrir documentación del desarrollador</target>
+        <target state="final">Abrir documentación para desarrolladores</target>
         <note>views/templates/steps/post-update.html.twig:99</note>
       </trans-unit>
       <trans-unit id="a7446965a3635b6a69697078130d961a" approved="yes">
@@ -2048,7 +2048,7 @@
       </trans-unit>
       <trans-unit id="201ad8cac531a92e1ec77ae5c1e7aa20" approved="yes">
         <source>Post-update checklist</source>
-        <target state="final">Lista de control post-restauración</target>
+        <target state="final">Lista de control post-actualización</target>
         <note>views/templates/steps/post-update.html.twig:10</note>
       </trans-unit>
       <trans-unit id="fbbbd71f71ee845a88d3c1f91a225c27" approved="yes">
@@ -2061,9 +2061,9 @@
         <target state="final">Antes de continuar con las tareas, revisa la siguiente lista de verificación para garantizar un funcionamiento sin problemas después de las actualizaciones recientes.</target>
         <note>views/templates/steps/post-update.html.twig:17</note>
       </trans-unit>
-      <trans-unit id="c53354f44647cdaa50456809f355fb17">
+      <trans-unit id="c53354f44647cdaa50456809f355fb17" approved="yes">
         <source>%startbold%Check the %startlink%Module Manager%endlink%%endbold% and re-enable any modules disabled due to migration issues.</source>
-        <target state="needs-translation">%startbold%Check the %startlink%Module Manager%endlink%%endbold% and re-enable any modules disabled due to migration issues.</target>
+        <target state="final">%startbold%Comprueba el %startlink%Gestor de módulos%endlink%%endbold% y vuelve a activar los módulos desactivados por problemas de migración.</target>
         <note>views/templates/steps/post-update.html.twig:34</note>
       </trans-unit>
       <trans-unit id="e02d13d319c57ef97c30eb990d857ba5" approved="yes">
@@ -2071,9 +2071,9 @@
         <target state="final">%startbold%Asegúrate de que el front office de tu tienda está funcionando correctamente:%endbold% intenta crear una cuenta, realiza un pedido, añade un producto, etc.</target>
         <note>views/templates/steps/post-update.html.twig:42</note>
       </trans-unit>
-      <trans-unit id="4c19cc2f8a6319262ba4288e4e318f80">
+      <trans-unit id="4c19cc2f8a6319262ba4288e4e318f80" approved="yes">
         <source>%startbold%Review the state of your modules:%endbold% compatible modules have been updated automatically, while incompatible ones with PrestaShop %version% have been uninstalled.</source>
-        <target state="needs-translation">%startbold%Review the state of your modules:%endbold% compatible modules have been updated automatically, while incompatible ones with PrestaShop %version% have been uninstalled.</target>
+        <target state="final">%startbold%Revisa el estado de tus módulos:%endbold% los módulos compatibles se han actualizado automáticamente, mientras que los incompatibles con PrestaShop %version% se han desinstalado.</target>
         <note>views/templates/steps/post-update.html.twig:54</note>
       </trans-unit>
       <trans-unit id="605f8e6688fdd2a7616a3614d741202d" approved="yes">
@@ -2136,14 +2136,14 @@
         <target state="final">Todos los módulos instalados después de crear tu tienda se consideran módulos no nativos. Pueden ser incompatibles con la nueva versión de PrestaShop. Recomendamos desactivarlos durante la actualización.</target>
         <note>views/templates/steps/update-options.html.twig:27</note>
       </trans-unit>
-      <trans-unit id="98fd59296901dc59ea6d347ec94385cd">
+      <trans-unit id="98fd59296901dc59ea6d347ec94385cd" approved="yes">
         <source>Uninstall incompatible modules</source>
-        <target state="needs-translation">Uninstall incompatible modules</target>
+        <target state="final">Desinstalar módulos incompatibles</target>
         <note>views/templates/steps/update-options.html.twig:36</note>
       </trans-unit>
-      <trans-unit id="4a819a329691170558bde7fbbd6afad0">
+      <trans-unit id="4a819a329691170558bde7fbbd6afad0" approved="yes">
         <source>Modules detected as incompatible with the new version of PrestaShop will be uninstalled before the update begins, so they can safely remove their modifications. Their configuration and data will be lost.</source>
-        <target state="needs-translation">Modules detected as incompatible with the new version of PrestaShop will be uninstalled before the update begins, so they can safely remove their modifications. Their configuration and data will be lost.</target>
+        <target state="final">Los módulos detectados como incompatibles con la nueva versión de PrestaShop se desinstalarán antes de que comience la actualización, para que puedan eliminar sus modificaciones de forma segura. Se perderán su configuración y sus datos.</target>
         <note>views/templates/steps/update-options.html.twig:37</note>
       </trans-unit>
       <trans-unit id="81b6978502363841a3bf10daba2245a0" approved="yes">
@@ -2153,17 +2153,17 @@
       </trans-unit>
       <trans-unit id="fa7822529883d315d967479ca1b03086" approved="yes">
         <source>If you've customized email templates, your changes will be lost if you activate this option.</source>
-        <target state="final">Si ha personalizado plantillas de correo electrónico, los cambios se perderán si activas esta opción.</target>
+        <target state="final">Si has personalizado plantillas de correo electrónico, los cambios se perderán si activas esta opción.</target>
         <note>views/templates/steps/update-options.html.twig:46</note>
       </trans-unit>
       <trans-unit id="03a9e6840847f96325b7184d5f3c2769" approved="yes">
         <source>Disable all overrides</source>
-        <target state="final">Desactivar todos los métodos overrides</target>
+        <target state="final">Desactivar todos los overrides</target>
         <note>views/templates/steps/update-options.html.twig:54</note>
       </trans-unit>
       <trans-unit id="88ddcf190382d59544798dece18b890b" approved="yes">
         <source><![CDATA[Overriding is a way to replace business behaviors (class files and controller files) to target only one method or as many as you need. This option disables all classes & controllers overrides, allowing you to avoid conflicts during and after updates.]]></source>
-        <target state="final"><![CDATA[Overriding es una manera de reemplazar comportamientos (archivos de clases y archivos de controladores) para enfocarte en un método o los que necesites. Esta opción desactiva todas las clases y controladores, permitiéndote evitar conflictos durante y después de las actualizaciones.]]></target>
+        <target state="final"><![CDATA[La sobrescritura (overriding) es una manera de reemplazar comportamientos (archivos de clases y archivos de controladores) para modificar un solo método o tantos como necesites. Esta opción desactiva todos los overrides de clases y controladores, permitiéndote evitar conflictos durante y después de las actualizaciones.]]></target>
         <note>views/templates/steps/update-options.html.twig:55</note>
       </trans-unit>
       <trans-unit id="d7f31683c24e4c4b7f0c7f376fe3a8fe" approved="yes">
