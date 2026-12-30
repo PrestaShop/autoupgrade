@@ -16,3 +16,12 @@ INSERT INTO `PREFIX_hook` (`id_hook`, `name`, `title`, `description`, `position`
   (NULL, 'displayAdminDashboardBottom', 'Symfony Dashboard - Bottom', 'Displays module content in a full-width area at the bottom of the migrated (Symfony) dashboard page.', '1'),
   (NULL, 'displayAdminDashboardToolbar', 'Symfony Dashboard - Toolbar', 'Displays module content in the toolbar area of the migrated (Symfony) dashboard page. Modern counterpart of the legacy displayDashboardToolbarTopMenu hook.', '1')
 ON DUPLICATE KEY UPDATE `title` = VALUES(`title`), `description` = VALUES(`description`);
+
+-- https://github.com/PrestaShop/PrestaShop/pull/42113
+INSERT INTO `PREFIX_feature_flag` (`name`, `type`, `label_wording`, `label_domain`, `description_wording`, `description_domain`, `state`, `stability`) VALUES
+  ('pdf_twig_renderer', 'env,dotenv,db', 'PDF Twig renderer', 'Admin.Advparameters.Feature', 'Enable / Disable the new Twig-based PDF rendering (invoices, credit slips, delivery slips, order returns).', 'Admin.Advparameters.Help', 0, 'beta')
+ON DUPLICATE KEY UPDATE `label_wording` = VALUES(`label_wording`), `description_wording` = VALUES(`description_wording`);
+INSERT INTO `PREFIX_hook` (`id_hook`, `name`, `title`, `description`, `position`) VALUES
+  (NULL, 'actionPdfTemplatePathModifier', 'Modify a PDF template path', 'This hook allows to replace a Twig template file used to render PDF files', '1'),
+  (NULL, 'actionPdfTemplateVariablesModifier', 'Modify PDF template variables', 'This hook allows to modify the variables passed to a Twig template used to render PDF files', '1')
+ON DUPLICATE KEY UPDATE `title` = VALUES(`title`), `description` = VALUES(`description`);
