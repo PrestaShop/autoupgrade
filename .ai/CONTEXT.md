@@ -40,6 +40,7 @@ A row the core adds, changes or removes in its default data (`install-dev/data/x
 
 - `upgrade/upgrade-{version}.php` files are the module's own upgrade scripts (run when the module itself is updated), unrelated to `upgrade/sql/`.
 - The module runs on every PrestaShop version it can update from (1.7 and later): code in `classes/` and the `upgrade/php/` helpers cannot use APIs newer than the oldest supported core. PHPStan runs against several core versions (`tests/phpstan/phpstan.sh {version}`).
+- `translations/ModulesAutoupgradeAdmin.en.xlf` is generated from the code on each push to `dev` (`extract-translations.yml`), and Crowdin exports the other languages from it. **Never merge it line by line**: the same wording sits at different places in two branches, so Git keeps both copies without a conflict, and Symfony rejects a file with a duplicate id. When a version branch is merged into `dev`, restore the file of `dev` before committing the merge (`git merge --no-commit {branch}`, then `git checkout HEAD -- translations/ModulesAutoupgradeAdmin.en.xlf`): the extraction adds the new wordings afterwards. `tests/unit/TranslationFilesTest.php` fails on a duplicate id.
 
 ## Canonical examples
 
