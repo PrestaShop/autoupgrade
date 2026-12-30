@@ -1716,60 +1716,10 @@
         <target state="needs-translation">These modules are known to be incompatible with PrestaShop %version%. Unless otherwise stated, they will be uninstalled before updating the store.</target>
         <note>views/templates/dialogs/dialog-modules-report-content.html.twig:22</note>
       </trans-unit>
-      <trans-unit id="5f3c4e259b57e20abaadfd71605aaf78">
-        <source>Uncertain modules</source>
-        <target state="needs-translation">Uncertain modules</target>
-        <note>views/templates/dialogs/dialog-modules-report-content.html.twig:30</note>
-      </trans-unit>
       <trans-unit id="df59317d953d72e1e708a2ef16c1c03f">
         <source>The compatibility of the following modules with the destination version of PrestaShop cannot be checked. It could be because they are homemade or have been unlisted from the Marketplace. Please review them via the [1]Module Manager[/1].</source>
         <target state="needs-translation">The compatibility of the following modules with the destination version of PrestaShop cannot be checked. It could be because they are homemade or have been unlisted from the Marketplace. Please review them via the [1]Module Manager[/1].</target>
         <note>views/templates/dialogs/dialog-modules-report-content.html.twig:31</note>
-      </trans-unit>
-      <trans-unit id="845ceb9fbcd6f7a5e5b55c0fc0264c3b" approved="yes">
-        <source>Send error report?</source>
-        <target state="final">Отправить отчет об ошибке?</target>
-        <note>views/templates/dialogs/dialog-error-report.html.twig:22</note>
-      </trans-unit>
-      <trans-unit id="65da25f3a4f8c1e4a90a26894f0a7928" approved="yes">
-        <source>Help us improve the module by sending us this error report. For your information, the logs will be attached with your message. You can add more details in the description if you wish.</source>
-        <target state="final">Помогите нам улучшить модуль, отправив нам этот отчет об ошибке. К вашему сообщению будут прикреплены файлы журналов. При желании вы можете добавить более подробное описание.</target>
-        <note>views/templates/dialogs/dialog-error-report.html.twig:28</note>
-      </trans-unit>
-      <trans-unit id="e3c2f912efa622f6e06c414660d40034" approved="yes">
-        <source>Learn more about your data and your rights</source>
-        <target state="final">Узнайте больше о своих данных и правах</target>
-        <note>views/templates/dialogs/dialog-error-report.html.twig:34</note>
-      </trans-unit>
-      <trans-unit id="67e284e328576a5bcae09651d55018b6">
-        <source>Error details</source>
-        <target state="needs-translation">Error details</target>
-        <note>views/templates/dialogs/dialog-error-report.html.twig:45</note>
-      </trans-unit>
-      <trans-unit id="ea5957193770106ccbb79106b47c06a6" approved="yes">
-        <source>Email (optional)</source>
-        <target state="final">Эл. почта (необязательно)</target>
-        <note>views/templates/dialogs/dialog-error-report.html.twig:52</note>
-      </trans-unit>
-      <trans-unit id="6832ac593617c3e5f61c82a20b0d9a3a" approved="yes">
-        <source>Enter your email address</source>
-        <target state="final">Введите свой адрес эл. почты</target>
-        <note>views/templates/dialogs/dialog-error-report.html.twig:59</note>
-      </trans-unit>
-      <trans-unit id="0ba3309bf076bf416d0bb498fdfcb77f" approved="yes">
-        <source>Description (optional)</source>
-        <target state="final">Описание (необязательно)</target>
-        <note>views/templates/dialogs/dialog-error-report.html.twig:65</note>
-      </trans-unit>
-      <trans-unit id="70570ccbf37717a289b3ac438d3cf0c4" approved="yes">
-        <source>You can add details about the error here.</source>
-        <target state="final">Здесь вы можете добавить более подробную информацию об ошибке.</target>
-        <note>views/templates/dialogs/dialog-error-report.html.twig:71</note>
-      </trans-unit>
-      <trans-unit id="f685da009437ded5271e842075eaf743" approved="yes">
-        <source>Send error report</source>
-        <target state="final">Отправить отчет об ошибке</target>
-        <note>views/templates/dialogs/dialog-error-report.html.twig:85</note>
       </trans-unit>
       <trans-unit id="c3eb5c3b9018d75cb7032deb99fe43e9">
         <source>I understand</source>
