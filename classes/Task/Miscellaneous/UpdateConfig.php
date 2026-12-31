@@ -122,14 +122,7 @@ class UpdateConfig extends AbstractTask
             }
         }
 
-        if (!$this->writeConfig($config)) {
-            $this->setErrorFlag();
-            $this->logger->error($this->translator->trans('Error on saving configuration'));
-
-            return ExitCode::FAIL;
-        }
-
-        return ExitCode::SUCCESS;
+        return $this->writeConfig($config);
     }
 
     /**
@@ -177,11 +170,11 @@ class UpdateConfig extends AbstractTask
      *
      * @param array<string, mixed> $config
      *
-     * @return bool true if success
+     * @return int Task exit code
      *
      * @throws Exception
      */
-    private function writeConfig(array $config): bool
+    private function writeConfig(array $config): int
     {
         $configurationStorage = $this->container->getConfigurationStorage();
         $classConfig = $this->container->getUpdateConfiguration();
@@ -191,7 +184,14 @@ class UpdateConfig extends AbstractTask
 
         $this->container->getLogger()->debug('Configuration update: ' . json_encode($classConfig->toArray(), JSON_PRETTY_PRINT));
 
-        return $configurationStorage->save($classConfig);
+        if (!$configurationStorage->save($classConfig)) {
+            $this->setErrorFlag();
+            $this->logger->error($this->translator->trans('Error on saving configuration'));
+
+            return ExitCode::FAIL;
+        }
+
+        return ExitCode::SUCCESS;
     }
 
     public function init(): void
