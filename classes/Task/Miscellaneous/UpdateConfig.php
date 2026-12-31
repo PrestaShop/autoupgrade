@@ -41,15 +41,14 @@ class UpdateConfig extends AbstractTask
     protected $cliParameters;
 
     /**
-     * @throws Exception
+     * Apply the database-only override setting and return the settings to save in the file.
+     *
+     * @param array<string, mixed> $configurationData
+     *
+     * @return array<string, mixed>
      */
-    public function run(): int
+    private function prepareConfiguration(array $configurationData): array
     {
-        // nothing next
-        $this->next = TaskName::TASK_COMPLETE;
-
-        // Was coming from AdminSelfUpgrade::currentParams before
-        $configurationData = $this->getConfigurationData();
         $config = [];
 
         $upgradeKeysAssoc = array_fill_keys(UpgradeConfiguration::UPGRADE_CONST_KEYS, true);
@@ -65,11 +64,28 @@ class UpdateConfig extends AbstractTask
             }
             // The PS_DISABLE_OVERRIDES variable must only be updated on the database side
             if ($key === UpgradeConfiguration::PS_DISABLE_OVERRIDES) {
-                UpgradeConfiguration::updatePSDisableOverrides((bool) $configurationData[$key]);
+                $validatedBool = filter_var($configurationData[$key], FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
+
+                if ($validatedBool !== null) {
+                    UpgradeConfiguration::updatePSDisableOverrides($validatedBool);
+                }
             } else {
                 $config[$key] = $configurationData[$key];
             }
         }
+
+        return $config;
+    }
+
+    /**
+     * @throws Exception
+     */
+    public function run(): int
+    {
+        // nothing next
+        $this->next = TaskName::TASK_COMPLETE;
+
+        $config = $this->prepareConfiguration($this->getConfigurationData());
 
         // If no channel is specified, and there is a configuration relating to archive files, we deduce that the channel is local
         $archiveFilesConfExist = isset($config[UpgradeConfiguration::ARCHIVE_XML]) || isset($config[UpgradeConfiguration::ARCHIVE_ZIP]);
@@ -106,14 +122,7 @@ class UpdateConfig extends AbstractTask
             }
         }
 
-        if (!$this->writeConfig($config)) {
-            $this->setErrorFlag();
-            $this->logger->error($this->translator->trans('Error on saving configuration'));
-
-            return ExitCode::FAIL;
-        }
-
-        return ExitCode::SUCCESS;
+        return $this->writeConfig($config);
     }
 
     /**
@@ -161,11 +170,11 @@ class UpdateConfig extends AbstractTask
      *
      * @param array<string, mixed> $config
      *
-     * @return bool true if success
+     * @return int Task exit code
      *
      * @throws Exception
      */
-    private function writeConfig(array $config): bool
+    private function writeConfig(array $config): int
     {
         $configurationStorage = $this->container->getConfigurationStorage();
         $classConfig = $this->container->getUpdateConfiguration();
@@ -175,7 +184,14 @@ class UpdateConfig extends AbstractTask
 
         $this->container->getLogger()->debug('Configuration update: ' . json_encode($classConfig->toArray(), JSON_PRETTY_PRINT));
 
-        return $configurationStorage->save($classConfig);
+        if (!$configurationStorage->save($classConfig)) {
+            $this->setErrorFlag();
+            $this->logger->error($this->translator->trans('Error on saving configuration'));
+
+            return ExitCode::FAIL;
+        }
+
+        return ExitCode::SUCCESS;
     }
 
     public function init(): void
