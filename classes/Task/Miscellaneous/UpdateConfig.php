@@ -41,15 +41,14 @@ class UpdateConfig extends AbstractTask
     protected $cliParameters;
 
     /**
-     * @throws Exception
+     * Apply the database-only override setting and return the settings to save in the file.
+     *
+     * @param array<string, mixed> $configurationData
+     *
+     * @return array<string, mixed>
      */
-    public function run(): int
+    private function prepareConfiguration(array $configurationData): array
     {
-        // nothing next
-        $this->next = TaskName::TASK_COMPLETE;
-
-        // Was coming from AdminSelfUpgrade::currentParams before
-        $configurationData = $this->getConfigurationData();
         $config = [];
 
         $upgradeKeysAssoc = array_fill_keys(UpgradeConfiguration::UPGRADE_CONST_KEYS, true);
@@ -74,6 +73,19 @@ class UpdateConfig extends AbstractTask
                 $config[$key] = $configurationData[$key];
             }
         }
+
+        return $config;
+    }
+
+    /**
+     * @throws Exception
+     */
+    public function run(): int
+    {
+        // nothing next
+        $this->next = TaskName::TASK_COMPLETE;
+
+        $config = $this->prepareConfiguration($this->getConfigurationData());
 
         // If no channel is specified, and there is a configuration relating to archive files, we deduce that the channel is local
         $archiveFilesConfExist = isset($config[UpgradeConfiguration::ARCHIVE_XML]) || isset($config[UpgradeConfiguration::ARCHIVE_ZIP]);
